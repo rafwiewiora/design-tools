@@ -1,0 +1,759 @@
+================================================================================
+MATCHED MOLECULAR PAIRS DATABASE FOR ADME OPTIMIZATION
+Generated: 2026-02-13 04:36
+================================================================================
+
+1. OVERVIEW
+----------------------------------------
+
+This database contains matched molecular pairs (MMPs) extracted from
+public ADME datasets, organized by key endpoints:
+
+  * CYP3A4 Inhibition - IC50/pIC50 and binary from ChEMBL, TDC/Veith, BindingDB
+  * CYP Panel - CYP1A2, CYP2C9, CYP2C19, CYP2D6 binary/IC50 from TDC + ChEMBL
+  * Microsomal Stability - CLint, t1/2, HLM/RLM binary from 58K+ molecules
+  * Hepatocyte Stability - CLint, t1/2 from 8K+ molecules
+
+2. DATA SOURCES
+----------------------------------------
+
+  a) ChEMBL Database (www.ebi.ac.uk/chembl)
+     - CYP3A4 target (CHEMBL340): IC50, Ki binding/functional data
+     - CYP Panel: CYP2C9, CYP2C19, CYP2D6 IC50/Ki data
+     - Microsomal stability assays: CLint, t1/2, stability % (135K+ records)
+     - Hepatocyte stability assays: CLint, t1/2 (15K+ records)
+
+  b) Therapeutics Data Commons (TDC)
+     - CYP3A4 Veith: Binary inhibition (12K compounds)
+     - CYP1A2 Veith: Binary inhibition (12K compounds)
+     - CYP2C9 Veith: Binary inhibition (12K compounds)
+     - CYP2C19 Veith: Binary inhibition (12K compounds)
+     - CYP2D6 Veith: Binary inhibition (13K compounds)
+     - AstraZeneca microsomal clearance dataset
+     - AstraZeneca hepatocyte clearance dataset
+     - Obach half-life dataset, HLM/RLM binary datasets
+
+  c) BindingDB
+     - CYP3A4 IC50/Ki binding data
+
+  d) PubChem BioAssay
+     - Tox21 CYP3A4 qHTS (AID 1851)
+     - NCATS CYP3A4 assays
+
+3. DATABASE STATISTICS
+----------------------------------------
+
+  cyp1a2_binary:
+    Total Pairs:                41,885
+    Unique Molecules:            7,527
+    Unique Transforms:          13,094
+    High-confidence (>=5):       1,480
+    Very reliable (>=10):        1,042
+
+  cyp2c19_binary:
+    Total Pairs:                42,079
+    Unique Molecules:            7,537
+    Unique Transforms:          13,543
+    High-confidence (>=5):       1,464
+    Very reliable (>=10):          973
+
+  cyp2c19_pic50:
+    Total Pairs:                19,089
+    Unique Molecules:            2,484
+    Unique Transforms:          16,432
+    High-confidence (>=5):         163
+    Very reliable (>=10):           36
+
+  cyp2c9_binary:
+    Total Pairs:                41,635
+    Unique Molecules:            7,051
+    Unique Transforms:          12,703
+    High-confidence (>=5):       1,540
+    Very reliable (>=10):        1,022
+
+  cyp2c9_pic50:
+    Total Pairs:                36,035
+    Unique Molecules:            4,179
+    Unique Transforms:          31,614
+    High-confidence (>=5):         246
+    Very reliable (>=10):           57
+
+  cyp2d6_binary:
+    Total Pairs:                39,384
+    Unique Molecules:            7,783
+    Unique Transforms:          14,203
+    High-confidence (>=5):       1,329
+    Very reliable (>=10):          823
+
+  cyp2d6_pic50:
+    Total Pairs:                44,505
+    Unique Molecules:            4,868
+    Unique Transforms:          38,423
+    High-confidence (>=5):         326
+    Very reliable (>=10):           78
+
+  cyp3a4_binary:
+    Total Pairs:                39,694
+    Unique Molecules:            7,211
+    Unique Transforms:          14,251
+    High-confidence (>=5):       1,504
+    Very reliable (>=10):          917
+
+  cyp3a4_pic50:
+    Total Pairs:                31,264
+    Unique Molecules:              707
+    Unique Transforms:          30,133
+    High-confidence (>=5):          71
+    Very reliable (>=10):           14
+
+  hepatocyte_clint:
+    Total Pairs:                 7,017
+    Unique Molecules:            1,319
+    Unique Transforms:           6,443
+    High-confidence (>=5):          25
+    Very reliable (>=10):            8
+
+  hepatocyte_t12:
+    Total Pairs:                 1,969
+    Unique Molecules:              367
+    Unique Transforms:           1,860
+    High-confidence (>=5):           2
+    Very reliable (>=10):            1
+
+  microsomal_clint:
+    Total Pairs:               133,155
+    Unique Molecules:           14,759
+    Unique Transforms:         111,453
+    High-confidence (>=5):       1,050
+    Very reliable (>=10):          348
+
+  microsomal_human_binary:
+    Total Pairs:                53,978
+    Unique Molecules:            5,146
+    Unique Transforms:          45,266
+    High-confidence (>=5):         498
+    Very reliable (>=10):          144
+
+  microsomal_t12:
+    Total Pairs:                87,057
+    Unique Molecules:            9,100
+    Unique Transforms:          72,171
+    High-confidence (>=5):         772
+    Very reliable (>=10):          250
+
+4. KEY TRANSFORMATIONS BY ENDPOINT
+----------------------------------------
+
+  CYP3A4 Inhibition (pIC50)
+  Interpretation: Positive delta = increased inhibition (less desirable for most programs)
+  Design goal: REDUCE pIC50 (negative delta) to decrease CYP3A4 inhibition liability
+
+  BENEFICIAL Transformations (improve property):
+    c1csc([*:1])n1>>c1cnn([*:1])n1                     delta= -1.503  n=   3
+    I[*:1]>>CS[*:1]                                    delta= -0.610  n=   3
+    CO[*:1]>>c1ccc(CO[*:1])cc1                         delta= -0.540  n=   3
+    c1cnnc([*:1])c1>>c1cnc([*:1])nc1                   delta= -0.513  n=   3
+    C[*:1]>>c1ccc(C[*:1])cc1                           delta= -0.507  n=   4
+    Clc1ccc([*:1])cc1Cl>>c1ccc2cc([*:1])ccc2c1         delta= -0.421  n=   4
+    c1cnnc([*:1])c1>>c1cnn([*:1])n1                    delta= -0.397  n=   4
+    C1CN(C[*:1])CCO1>>OC[*:1]                          delta= -0.383  n=   3
+    C1CN(CC[*:1])CCO1>>OCC[*:1]                        delta= -0.383  n=   3
+    C1CN([*:1])CCO1>>O[*:1]                            delta= -0.348  n=   7
+
+  DETRIMENTAL Transformations (worsen property):
+    c1cncc([*:1])c1>>c1cc([*:1])ccn1                   delta= +0.991  n=   4
+    O[*:1]>>CO[*:1]                                    delta= +0.647  n=   6
+    Cc1ccc(-n2nccn2)c([*:1])c1>>FC(F)(F)c1ccc([*:1])c(-n2nccn2)c1 delta= +0.617  n=   3
+    Oc1ccc([*:1])cc1F>>Oc1ccc([*:1])cc1O               delta= +0.538  n=   4
+    Cc1ccc([*:1])c(-n2nccn2)c1>>FC(F)(F)c1ccc([*:1])c(-n2nccn2)c1 delta= +0.513  n=   3
+    Cc1cccc([*:1])c1-n1nccn1>>FC(F)(F)c1ccc([*:1])c(-n2nccn2)c1 delta= +0.490  n=   3
+    CN(C)[*:1]>>C1CN([*:1])CCO1                        delta= +0.458  n=   4
+    C[*:1]>>FC(F)(F)[*:1]                              delta= +0.446  n=   5
+    CN[*:1]>>N[*:1]                                    delta= +0.434  n=   3
+    CNC[*:1]>>NC[*:1]                                  delta= +0.434  n=   3
+
+
+  CYP3A4 Inhibition (Binary)
+  Interpretation: Positive delta = higher probability of being an inhibitor
+  Design goal: REDUCE inhibition probability (negative delta) to decrease CYP3A4 liability
+
+  BENEFICIAL Transformations (improve property):
+    C1CC1N[*:1]>>C1CC(N[*:1])CCN1                      delta= -1.000  n=  10
+    C1CC1[*:1]>>C1CC([*:1])CCN1                        delta= -1.000  n=  10
+    c1cn([*:1])cn1>>C1CC(N[*:1])CCN1                   delta= -1.000  n=  10
+    COc1cccc(N[*:1])c1>>CN(C)[*:1]                     delta= -1.000  n=   4
+    c1cc2c(cc1C[*:1])OCO2>>CCOC(=O)CC[*:1]             delta= -1.000  n=   4
+    c1cc2c(cc1C[*:1])OCO2>>CC[*:1]                     delta= -1.000  n=   4
+    c1cc2c(cc1[*:1])OCO2>>CCOC(=O)C[*:1]               delta= -1.000  n=   4
+    C=CC[C@@H]1C=C[C@H]([*:1])[C@H](CO)O1>>C[*:1]      delta= -1.000  n=   3
+    O=C(NCc1ccccc1)[*:1]>>O=C(O)[*:1]                  delta= -1.000  n=   3
+    O=C(NCc1ccccn1)[*:1]>>O=C(O)[*:1]                  delta= -1.000  n=   3
+
+  DETRIMENTAL Transformations (worsen property):
+    C1CO[C@H]([*:1])C1>>c1cc2c(cc1[*:1])OCO2           delta= +1.000  n=  13
+    C1CO[C@H](C[*:1])C1>>c1cc2c(cc1C[*:1])OCO2         delta= +1.000  n=  13
+    C[*:1]>>c1cc2c(cc1[*:1])OCO2                       delta= +1.000  n=  12
+    C1CN([*:1])CCO1>>COc1ccc(O[*:1])cc1                delta= +1.000  n=  12
+    CC[*:1]>>c1cc2c(cc1C[*:1])OCO2                     delta= +1.000  n=  12
+    CCOC(=O)CC[*:1]>>c1cc2c(cc1C[*:1])OCO2             delta= +1.000  n=   9
+    CCOC(=O)C[*:1]>>c1cc2c(cc1[*:1])OCO2               delta= +1.000  n=   9
+    C1CC([*:1])CCN1>>COc1ccccc1C[*:1]                  delta= +1.000  n=   8
+    C1CC(N[*:1])CCN1>>COc1ccccc1CN[*:1]                delta= +1.000  n=   8
+    C[*:1]>>c1ccc(-c2ccc([*:1])cc2)cc1                 delta= +1.000  n=   6
+
+
+  Microsomal Stability (log CLint)
+  Interpretation: Positive delta = increased clearance (less stable)
+  Design goal: REDUCE log CLint (negative delta) to improve metabolic stability
+
+  BENEFICIAL Transformations (improve property):
+    CC(C)N[*:1]>>OC[*:1]                               delta= -4.618  n=   3
+    CC(C)N[*:1]>>CO[*:1]                               delta= -3.550  n=   3
+    N[*:1]>>OC[*:1]                                    delta= -3.434  n=   3
+    C1CC(N[*:1])CCO1>>O[*:1]                           delta= -2.225  n=   3
+    CC(C)N[*:1]>>O[*:1]                                delta= -2.006  n=   6
+    OCC1CCN([*:1])CC1>>C1CN([*:1])CCO1                 delta= -1.873  n=   3
+    COC(=O)[*:1]>>O=C(O)[*:1]                          delta= -1.458  n=   4
+    C1CN(C[*:1])CCO1>>O[*:1]                           delta= -1.429  n=   3
+    O=C(N[*:1])N1Cc2ccccc2C1>>O=C(N[*:1])[C@@H]1C[C@H]1c1cccnc1 delta= -1.275  n=   3
+    c1ccc(COC[*:1])cc1>>c1cc(COC[*:1])ccn1             delta= -1.240  n=   5
+
+  DETRIMENTAL Transformations (worsen property):
+    OCCO[*:1]>>CS(=O)(=O)[*:1]                         delta= +1.546  n=   6
+    COc1cc(OCCO)cc([*:1])c1>>COc1cc(S(C)(=O)=O)cc([*:1])c1 delta= +1.546  n=   6
+    COc1cc(N[*:1])cc(OCCO)c1>>COc1cc(N[*:1])cc(S(C)(=O)=O)c1 delta= +1.546  n=   6
+    O=C(O)[*:1]>>COC(=O)[*:1]                          delta= +1.524  n=   3
+    N#CC[*:1]>>Cc1ncc(C[*:1])s1                        delta= +1.305  n=   3
+    N#C[*:1]>>Cc1ncc([*:1])s1                          delta= +1.305  n=   3
+    CC[C@H](C)[*:1]>>CC(C)C[*:1]                       delta= +1.247  n=   3
+    NC[*:1]>>C1CN(C[*:1])CCO1                          delta= +1.207  n=   3
+    NCC[*:1]>>C1CN(CC[*:1])CCO1                        delta= +1.207  n=   3
+    O=C(O)C1([*:1])CC1>>CC(C)COC(=O)C1([*:1])CC1       delta= +1.193  n=   3
+
+
+  HLM Stability (Binary)
+  Interpretation: Positive delta = higher probability of being metabolized
+  Design goal: REDUCE probability (negative delta) to improve metabolic stability
+
+  BENEFICIAL Transformations (improve property):
+    CC(C)[*:1]>>CN(C)[*:1]                             delta= -1.000  n=   4
+    CC(C)C[*:1]>>CN(C)C[*:1]                           delta= -1.000  n=   3
+    CC(C)CN1C(=O)CN(C[*:1])C1=O>>O=C1CN(C[*:1])C(=O)N1C1CC1 delta= -1.000  n=   3
+    CC(C)CN1C(=O)CN([*:1])C1=O>>O=C1CN([*:1])C(=O)N1C1CC1 delta= -1.000  n=   3
+    OC1(c2cccc(C[*:1])c2)COC1>>FC(F)Oc1cccc(C[*:1])c1  delta= -1.000  n=   3
+    OC1(c2cccc([*:1])c2)COC1>>c1ccc([*:1])cc1          delta= -1.000  n=   3
+    OC1(c2cccc(C[*:1])c2)COC1>>c1ccc(C[*:1])cc1        delta= -1.000  n=   3
+    OC1([*:1])COC1>>FC(F)O[*:1]                        delta= -1.000  n=   3
+    OC1(c2cccc([*:1])c2)COC1>>FC(F)Oc1cccc([*:1])c1    delta= -1.000  n=   3
+    CC(C)[*:1]>>FC(F)[*:1]                             delta= -0.800  n=   5
+
+  DETRIMENTAL Transformations (worsen property):
+    CS(=O)(=O)Nc1ccc2c(c1)S(=O)(=O)NC([*:1])=N2>>NC(=O)COc1ccc2c(c1)S(=O)(=O)NC([*:1])=N2 delta= +1.000  n=   5
+    COCCOc1ccc([*:1])c(C)c1>>Cc1ccccc1[*:1]            delta= +1.000  n=   5
+    CC(N)[*:1]>>CN(C)C[*:1]                            delta= +1.000  n=   3
+    O=C(NCC[*:1])c1ccc(O)nc1>>O=C(NCC[*:1])c1cccnc1    delta= +1.000  n=   3
+    FC(F)(F)COc1ccc([*:1])cn1>>c1cncc([*:1])c1         delta= +1.000  n=   3
+    O=C(NC[*:1])c1ccc(O)nc1>>O=C(NC[*:1])c1cccnc1      delta= +1.000  n=   3
+    c1cc2ccc(C[*:1])cc2[nH]1>>OC1(c2cccc(C[*:1])c2)COC1 delta= +1.000  n=   3
+    c1cc2ccc([*:1])cc2[nH]1>>OC1(c2cccc([*:1])c2)COC1  delta= +1.000  n=   3
+    FC(F)[*:1]>>C1CC([*:1])C1                          delta= +1.000  n=   3
+    CCCC[*:1]>>c1ccc(CC[*:1])cc1                       delta= +1.000  n=   3
+
+
+  Hepatocyte Stability (log CLint)
+  Interpretation: Positive delta = increased clearance (less stable)
+  Design goal: REDUCE log CLint (negative delta) to improve metabolic stability
+
+  BENEFICIAL Transformations (improve property):
+    C1CC1[*:1]>>F[*:1]                                 delta= -1.063  n=   3
+    Clc1cc(Cl)cc([*:1])c1>>Clc1ccc([*:1])cc1           delta= -0.723  n=   3
+    C[*:1]>>OC[*:1]                                    delta= -0.697  n=   6
+    CO[*:1]>>O[*:1]                                    delta= -0.614  n=   3
+    Cl[*:1]>>N[*:1]                                    delta= -0.605  n=   3
+    c1ccc([*:1])cc1>>C[*:1]                            delta= -0.427  n=   3
+    CC(C)[*:1]>>C[*:1]                                 delta= -0.401  n=   9
+    Clc1cccc([*:1])c1>>c1ccc([*:1])cc1                 delta= -0.401  n=   4
+    CO[*:1]>>F[*:1]                                    delta= -0.369  n=   8
+    C=CC[*:1]>>C[*:1]                                  delta= -0.357  n=   3
+
+  DETRIMENTAL Transformations (worsen property):
+    FC(F)(F)[*:1]>>C1CC1[*:1]                          delta= +0.952  n=   4
+    N#C[*:1]>>C[*:1]                                   delta= +0.869  n=   3
+    CC(C)(O)[*:1]>>OC[*:1]                             delta= +0.516  n=   3
+    c1ccc([*:1])cc1>>Clc1ccccc1[*:1]                   delta= +0.503  n=   4
+    Clc1ccc([*:1])cc1>>Clc1cccc([*:1])c1               delta= +0.450  n=   4
+    N#C[*:1]>>F[*:1]                                   delta= +0.446  n=   3
+    FC(F)(F)[*:1]>>C[*:1]                              delta= +0.419  n=   7
+    N#C[*:1]>>Cl[*:1]                                  delta= +0.411  n=   4
+    C[*:1]>>C1CC1C[*:1]                                delta= +0.397  n=   3
+    FC(F)(F)[*:1]>>F[*:1]                              delta= +0.278  n=   5
+
+
+  CYP1A2 Inhibition (Binary)
+  Interpretation: Positive delta = higher probability of being an inhibitor
+  Design goal: REDUCE inhibition probability (negative delta) to decrease CYP1A2 liability
+
+  BENEFICIAL Transformations (improve property):
+    c1ccc(-c2cccc([*:1])c2)cc1>>c1ccc(C[*:1])cc1       delta= -0.833  n=   6
+    c1ccc(-c2cccc([*:1])c2)cc1>>c1csc(C[*:1])n1        delta= -0.833  n=   6
+    c1ccc(-c2cccc([*:1])c2)cc1>>FC(F)(F)c1cc(C[*:1])cc(C(F)(F)F)c1 delta= -0.800  n=   5
+    c1ccc([*:1])cc1>>COc1cccc(C[*:1])c1                delta= -0.667  n=   6
+    c1ccc(-c2cccc([*:1])c2)cc1>>COc1ccccc1C[*:1]       delta= -0.667  n=   3
+    c1ccc(N[*:1])cc1>>COCCN[*:1]                       delta= -0.667  n=   3
+    c1ccc(-c2cccc([*:1])c2)cc1>>c1ccc([*:1])cc1        delta= -0.652  n=  23
+    c1ccc(-c2cccc([*:1])c2)cc1>>c1cnc([*:1])nc1        delta= -0.650  n=  20
+    c1ccc(-c2cccc([*:1])c2)cc1>>c1ccc([*:1])nc1        delta= -0.650  n=  20
+    COC(=O)[*:1]>>O=C(O)[*:1]                          delta= -0.571  n=   7
+
+  DETRIMENTAL Transformations (worsen property):
+    Brc1sccc1[*:1]>>c1ccc2[nH]c([*:1])nc2c1            delta= +1.000  n=   3
+    Brc1sccc1C[*:1]>>c1ccc2[nH]c(C[*:1])nc2c1          delta= +1.000  n=   3
+    FCC[*:1]>>c1ccc2[nH]c(C[*:1])nc2c1                 delta= +1.000  n=   3
+    FC[*:1]>>c1ccc2[nH]c([*:1])nc2c1                   delta= +1.000  n=   3
+    CC(C)C[*:1]>>c1ccc(-c2cccc([*:1])c2)cc1            delta= +0.824  n=  17
+    N#Cc1ccc(C[*:1])cc1>>c1ccc(-c2cccc([*:1])c2)cc1    delta= +0.810  n=  21
+    COc1ccccc1C[*:1]>>c1ccc(-c2cccc([*:1])c2)cc1       delta= +0.778  n=  18
+    c1ccc(C[*:1])cc1>>c1ccc(-c2cccc([*:1])c2)cc1       delta= +0.778  n=  18
+    C[*:1]>>c1ccc(-c2cccc([*:1])c2)cc1                 delta= +0.750  n=  12
+    FC(F)(F)c1cc(C[*:1])cc(C(F)(F)F)c1>>c1ccc(-c2ccc([*:1])cc2)cc1 delta= +0.750  n=   4
+
+
+  CYP2C9 Inhibition (Binary)
+  Interpretation: Positive delta = higher probability of being an inhibitor
+  Design goal: REDUCE inhibition probability (negative delta) to decrease CYP2C9 liability
+
+  BENEFICIAL Transformations (improve property):
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>C1CN([*:1])CCN1      delta= -1.000  n=   9
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>c1ccc(N[*:1])cc1     delta= -1.000  n=   8
+    COc1ccc2[nH]cc(CC[*:1])c2c1>>C1CC([*:1])CCN1       delta= -1.000  n=   6
+    COc1ccccc1CC[*:1]>>C1CC1[*:1]                      delta= -1.000  n=   6
+    COc1ccccc1CC[*:1]>>C[*:1]                          delta= -1.000  n=   5
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>C1CC(N[*:1])CCN1     delta= -1.000  n=   5
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>C(CN1CCOCC1)N[*:1]   delta= -0.909  n=  11
+    COc1ccc2[nH]cc(CC[*:1])c2c1>>c1ccc([*:1])cc1       delta= -0.833  n=  12
+
+  DETRIMENTAL Transformations (worsen property):
+    C[*:1]>>c1cc(C[*:1])ccn1                           delta= +1.000  n=  13
+    COc1ccc([*:1])cc1>>COc1ccccc1CC[*:1]               delta= +1.000  n=   7
+    CO[*:1]>>COc1ccccc1[*:1]                           delta= +1.000  n=   7
+    COCC[*:1]>>COc1ccccc1CC[*:1]                       delta= +1.000  n=   7
+    COC[*:1]>>COc1ccccc1C[*:1]                         delta= +1.000  n=   7
+    C1CN([*:1])CCN1>>COc1ccc2[nH]cc(CCN[*:1])c2c1      delta= +1.000  n=   5
+    c1ccc(-c2ccc([*:1])cc2)cc1>>c1cc(C[*:1])ccn1       delta= +1.000  n=   4
+    COC[*:1]>>Clc1ccccc1[*:1]                          delta= +1.000  n=   4
+    COCC[*:1]>>Clc1ccccc1C[*:1]                        delta= +1.000  n=   4
+    c1ccc(-c2ccc([*:1])cc2)cc1>>c1csc([*:1])c1         delta= +1.000  n=   3
+
+
+  CYP2C9 Inhibition (pIC50)
+  Interpretation: Positive delta = increased inhibition potency
+  Design goal: REDUCE pIC50 (negative delta) to decrease CYP2C9 inhibition
+
+  BENEFICIAL Transformations (improve property):
+    O=C(c1cc(I)c(O)c(I)c1)[*:1]>>O=C(c1ccc(O)cc1)[*:1] delta= -2.067  n=   3
+    Oc1c(I)cc([*:1])cc1I>>Oc1ccc([*:1])cc1             delta= -2.067  n=   3
+    O=C(Nc1ccc2ccccc2c1)[*:1]>>O=C(N1CCC(N2CCCC2)CC1)[*:1] delta= -1.407  n=   3
+    O=C(NCc1cccc2ccccc12)[*:1]>>O=C(N1CCC(N2CCCC2)CC1)[*:1] delta= -1.311  n=   3
+    O=C(Nc1ccc2ccccc2c1)[*:1]>>O=C(N1CCCCC1)[*:1]      delta= -1.251  n=   3
+    O=C(Nc1ccccc1)[*:1]>>O=C(N1CCC(N2CCCC2)CC1)[*:1]   delta= -1.226  n=   3
+    O=C(NC[*:1])c1cc2ccncc2o1>>O=C(N[*:1])[C@H]1C[C@@H]1c1cccnc1 delta= -1.179  n=   3
+    COC(=O)N1CC[C@H]([*:1])C1>>C[C@H](O)C(=O)N1CC[C@H]([*:1])C1 delta= -1.163  n=   3
+    O=C(NCc1cccc2ccccc12)[*:1]>>O=C(N1CCCCC1)[*:1]     delta= -1.155  n=   3
+    CCCCCC[*:1]>>C[*:1]                                delta= -1.153  n=   3
+
+  DETRIMENTAL Transformations (worsen property):
+    c1nc([*:1])cs1>>c1csc([*:1])n1                     delta= +1.568  n=   3
+    O=S(=O)(Nc1cscn1)[*:1]>>O=S(=O)(Nc1nccs1)[*:1]     delta= +1.568  n=   3
+    Cc1ccc([*:1])cn1>>Cc1cncc([*:1])c1                 delta= +1.277  n=   3
+    CO[*:1]>>c1ccc([*:1])cc1                           delta= +1.164  n=   3
+    CO[*:1]>>c1coc([*:1])c1                            delta= +1.151  n=   3
+    C[*:1]>>C1CCC([*:1])CC1                            delta= +1.099  n=   3
+    c1ccc([*:1])nc1>>c1cc([*:1])ccn1                   delta= +1.063  n=  16
+    CN(C)C[*:1]>>NC[*:1]                               delta= +1.018  n=   5
+    Fc1cc(F)cc([*:1])c1>>Cc1cc([*:1])ccc1F             delta= +0.999  n=   3
+    Cn1cc(-c2ccc([*:1])cc2)ccc1=O>>Fc1ccc(-c2ccc([*:1])cc2)cc1 delta= +0.911  n=   3
+
+
+  CYP2C19 Inhibition (Binary)
+  Interpretation: Positive delta = higher probability of being an inhibitor
+  Design goal: REDUCE inhibition probability (negative delta) to decrease CYP2C19 liability
+
+  BENEFICIAL Transformations (improve property):
+    COc1ccccc1CN[*:1]>>C1CN([*:1])CCN1                 delta= -1.000  n=  13
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>C1CN([*:1])CCN1      delta= -1.000  n=  10
+    COc1ccccc1CC[*:1]>>C[*:1]                          delta= -1.000  n=   8
+    COc1ccccc1CN[*:1]>>C1CC(N[*:1])CCN1                delta= -1.000  n=   6
+    COc1ccccc1C[*:1]>>C1CC([*:1])CCN1                  delta= -1.000  n=   6
+    COc1ccc(CN[*:1])c(OC)c1>>CN1CCN([*:1])CC1          delta= -1.000  n=   5
+    COc1ccccc1CN[*:1]>>C1CN([*:1])CCO1                 delta= -1.000  n=   4
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>CN1CCN([*:1])CC1     delta= -1.000  n=   3
+    Cc1cccc(CN[*:1])c1>>CN1CCN([*:1])CC1               delta= -1.000  n=   3
+    Cc1cccc(CN[*:1])c1>>C1CN([*:1])CCO1                delta= -1.000  n=   3
+
+  DETRIMENTAL Transformations (worsen property):
+    CC(=O)NCCN[*:1]>>Fc1ccc(N[*:1])cc1                 delta= +1.000  n=   8
+    CC(=O)NCC[*:1]>>Fc1ccc([*:1])cc1                   delta= +1.000  n=   8
+    C[*:1]>>Clc1ccccc1C[*:1]                           delta= +1.000  n=   5
+    C(CN1CCOCC1)N[*:1]>>Cc1cccc(CN[*:1])c1             delta= +1.000  n=   4
+    C1CN(CC[*:1])CCO1>>Cc1cccc(C[*:1])c1               delta= +1.000  n=   4
+    CC(=O)N[*:1]>>c1ncc([*:1])[nH]1                    delta= +1.000  n=   4
+    CC(=O)NCCN[*:1]>>c1ncc(CCN[*:1])[nH]1              delta= +1.000  n=   4
+    CC(=O)NCC[*:1]>>c1ncc(CC[*:1])[nH]1                delta= +1.000  n=   4
+    C1CN(C[*:1])CCO1>>Cc1cccc([*:1])c1                 delta= +1.000  n=   4
+    CC(=O)NC[*:1]>>c1ncc(C[*:1])[nH]1                  delta= +1.000  n=   4
+
+
+  CYP2D6 Inhibition (Binary)
+  Interpretation: Positive delta = higher probability of being an inhibitor
+  Design goal: REDUCE inhibition probability (negative delta) to decrease CYP2D6 liability
+
+  BENEFICIAL Transformations (improve property):
+    Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1]>>Cc1cc(C)c(-c2cc([C@H](C)[*:1])on2)c(C)c1 delta= -1.000  n=   6
+    Cc1cc2c(nc1C)CCCN2C[*:1]>>Cc1cc(C)c(-c2cc([*:1])on2)c(C)c1 delta= -1.000  n=   6
+    COc1ccc2[nH]cc(CCN[*:1])c2c1>>C1CN([*:1])CCO1      delta= -1.000  n=   6
+    Cc1c[nH]c(CO)c(C[*:1])c1=O>>CS(=O)(=O)c1ccc(C[*:1])cc1 delta= -1.000  n=   4
+    Cc1c[nH]c(CO)c([*:1])c1=O>>CS(=O)(=O)c1ccc([*:1])cc1 delta= -1.000  n=   4
+    Cc1cc2c(nc1C)CCCN2C[*:1]>>O[C@@H]1COC[C@@H]1n1cc([*:1])nn1 delta= -1.000  n=   4
+    Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1]>>C[C@@H](c1cn([C@H]2COC[C@H]2O)nn1)[*:1] delta= -1.000  n=   4
+    COc1ccccc1CN[*:1]>>C1CN([*:1])CCO1                 delta= -1.000  n=   3
+    Cc1c[nH]c(CO)c(C[*:1])c1=O>>COCC[*:1]              delta= -1.000  n=   3
+    Cc1c[nH]c(CO)c([*:1])c1=O>>c1ccc2c([*:1])cccc2c1   delta= -1.000  n=   3
+
+  DETRIMENTAL Transformations (worsen property):
+    CC(C)[C@@H](OCc1ccccc1)[C@H](C)C[*:1]>>Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1] delta= +1.000  n=   5
+    O[C@@H](COCc1ccco1)C[*:1]>>Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1] delta= +1.000  n=   5
+    C1CN([*:1])CCO1>>c1cncc(CN[*:1])c1                 delta= +1.000  n=   4
+    CC1(C)O[C@@H]2O[C@H]([C@H](O)C[*:1])[C@@H](O)[C@@H]2O1>>Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1] delta= +1.000  n=   4
+    OCCSC[*:1]>>Cc1c[nH]c(CO)c([*:1])c1=O              delta= +1.000  n=   4
+    OCCSCC[*:1]>>Cc1c[nH]c(CO)c(C[*:1])c1=O            delta= +1.000  n=   4
+    OCC[*:1]>>Cc1c[nH]c(CO)c(C[*:1])c1=O               delta= +1.000  n=   3
+    COC(=O)[*:1]>>c1ccc2[nH]c([*:1])nc2c1              delta= +1.000  n=   3
+    FCC[*:1]>>Cc1c[nH]c(CO)c(C[*:1])c1=O               delta= +1.000  n=   3
+    C[*:1]>>Cc1cc2c(nc1C)CCCN2C[C@H](C)[*:1]           delta= +1.000  n=   3
+
+
+5. CROSS-ENDPOINT ANALYSIS
+----------------------------------------
+
+  Found 4075 transformations appearing in >= 2 ADME endpoints
+
+  Top cross-endpoint transformations:
+    C[*:1]>>Cl[*:1]
+      Microsomal t1/2: delta = +0.147 (n=83)
+      HLM Binary: delta = -0.061 (n=49)
+      Microsomal CLint: delta = -0.048 (n=161)
+      CYP3A4 pIC50: delta = +0.167 (n=21)
+      CYP3A4 Binary: delta = +0.000 (n=36)
+      CYP1A2 Binary: delta = +0.000 (n=49)
+      CYP2C9 Binary: delta = +0.026 (n=39)
+      CYP2C19 Binary: delta = +0.049 (n=41)
+      CYP2D6 Binary: delta = +0.050 (n=40)
+      Hepatocyte CLint: delta = -0.177 (n=20)
+
+    Cl[*:1]>>F[*:1]
+      Microsomal t1/2: delta = -0.028 (n=142)
+      HLM Binary: delta = +0.043 (n=94)
+      Microsomal CLint: delta = -0.056 (n=244)
+      CYP3A4 pIC50: delta = -0.201 (n=15)
+      CYP3A4 Binary: delta = +0.038 (n=53)
+      CYP1A2 Binary: delta = +0.000 (n=59)
+      CYP2C9 Binary: delta = +0.019 (n=54)
+      CYP2C19 Binary: delta = -0.051 (n=59)
+      CYP2D6 Binary: delta = +0.015 (n=68)
+      Hepatocyte CLint: delta = -0.208 (n=16)
+
+    F[*:1]>>CO[*:1]
+      Microsomal t1/2: delta = -0.095 (n=29)
+      HLM Binary: delta = +0.000 (n=12)
+      Microsomal CLint: delta = +0.217 (n=51)
+      CYP3A4 pIC50: delta = +0.045 (n=3)
+      CYP3A4 Binary: delta = +0.055 (n=55)
+      CYP1A2 Binary: delta = +0.000 (n=32)
+      CYP2C9 Binary: delta = -0.034 (n=58)
+      CYP2C19 Binary: delta = +0.067 (n=45)
+      CYP2D6 Binary: delta = +0.000 (n=55)
+      Hepatocyte CLint: delta = +0.003 (n=3)
+
+    Br[*:1]>>Cl[*:1]
+      Microsomal t1/2: delta = +0.030 (n=31)
+      HLM Binary: delta = +0.000 (n=14)
+      Microsomal CLint: delta = +0.001 (n=44)
+      CYP3A4 pIC50: delta = -0.137 (n=3)
+      CYP3A4 Binary: delta = +0.000 (n=5)
+      CYP1A2 Binary: delta = +0.000 (n=6)
+      CYP2C9 Binary: delta = +0.000 (n=7)
+      CYP2C19 Binary: delta = -0.250 (n=8)
+      CYP2D6 Binary: delta = -0.125 (n=8)
+      Hepatocyte CLint: delta = -0.238 (n=3)
+
+    C[*:1]>>c1ccc(C[*:1])cc1
+      Microsomal t1/2: delta = -0.021 (n=15)
+      HLM Binary: delta = +0.000 (n=11)
+      Microsomal CLint: delta = +0.330 (n=19)
+      CYP3A4 pIC50: delta = -0.507 (n=4)
+      CYP3A4 Binary: delta = +0.000 (n=58)
+      CYP1A2 Binary: delta = +0.000 (n=87)
+      CYP2C9 Binary: delta = +0.136 (n=81)
+      CYP2C19 Binary: delta = +0.211 (n=71)
+      CYP2D6 Binary: delta = +0.271 (n=70)
+      Hepatocyte CLint: delta = +0.008 (n=4)
+
+    C[*:1]>>FC(F)(F)[*:1]
+      Microsomal t1/2: delta = +0.281 (n=38)
+      HLM Binary: delta = -0.136 (n=22)
+      Microsomal CLint: delta = -0.125 (n=106)
+      CYP3A4 pIC50: delta = +0.446 (n=5)
+      CYP3A4 Binary: delta = -0.042 (n=24)
+      CYP1A2 Binary: delta = +0.000 (n=21)
+      CYP2C9 Binary: delta = +0.000 (n=26)
+      CYP2C19 Binary: delta = +0.045 (n=22)
+      CYP2D6 Binary: delta = +0.071 (n=14)
+      Hepatocyte CLint: delta = +0.015 (n=5)
+
+    C[*:1]>>CC[*:1]
+      Microsomal t1/2: delta = -0.030 (n=53)
+      HLM Binary: delta = +0.000 (n=23)
+      Microsomal CLint: delta = +0.129 (n=75)
+      CYP3A4 pIC50: delta = +0.100 (n=3)
+      CYP3A4 Binary: delta = +0.067 (n=15)
+      CYP1A2 Binary: delta = -0.067 (n=15)
+      CYP2C9 Binary: delta = +0.000 (n=14)
+      CYP2C19 Binary: delta = +0.077 (n=13)
+      CYP2D6 Binary: delta = +0.000 (n=16)
+      Hepatocyte CLint: delta = -0.174 (n=5)
+
+    CC[*:1]>>C[*:1]
+      Microsomal t1/2: delta = +0.064 (n=155)
+      HLM Binary: delta = -0.042 (n=95)
+      Microsomal CLint: delta = -0.151 (n=313)
+      CYP3A4 pIC50: delta = -0.190 (n=4)
+      CYP3A4 Binary: delta = -0.054 (n=37)
+      CYP1A2 Binary: delta = +0.000 (n=43)
+      CYP2C9 Binary: delta = -0.030 (n=33)
+      CYP2C19 Binary: delta = +0.026 (n=39)
+      CYP2D6 Binary: delta = +0.019 (n=52)
+      Hepatocyte CLint: delta = -0.001 (n=31)
+
+    CO[*:1]>>F[*:1]
+      Microsomal t1/2: delta = +0.034 (n=68)
+      HLM Binary: delta = -0.128 (n=39)
+      Microsomal CLint: delta = -0.051 (n=80)
+      CYP3A4 pIC50: delta = +0.267 (n=5)
+      CYP3A4 Binary: delta = +0.000 (n=30)
+      CYP1A2 Binary: delta = +0.143 (n=21)
+      CYP2C9 Binary: delta = +0.062 (n=32)
+      CYP2C19 Binary: delta = +0.061 (n=33)
+      CYP2D6 Binary: delta = +0.000 (n=39)
+      Hepatocyte CLint: delta = -0.369 (n=8)
+
+    C[*:1]>>CO[*:1]
+      Microsomal t1/2: delta = +0.086 (n=34)
+      HLM Binary: delta = +0.056 (n=18)
+      Microsomal CLint: delta = -0.102 (n=91)
+      CYP3A4 pIC50: delta = +0.147 (n=3)
+      CYP3A4 Binary: delta = +0.000 (n=16)
+      CYP1A2 Binary: delta = +0.000 (n=17)
+      CYP2C9 Binary: delta = +0.000 (n=11)
+      CYP2C19 Binary: delta = -0.154 (n=13)
+      CYP2D6 Binary: delta = +0.143 (n=14)
+      Hepatocyte CLint: delta = -0.334 (n=4)
+
+    FC(F)(F)[*:1]>>Cl[*:1]
+      Microsomal t1/2: delta = -0.049 (n=69)
+      HLM Binary: delta = +0.021 (n=47)
+      Microsomal CLint: delta = +0.080 (n=126)
+      CYP3A4 pIC50: delta = -0.235 (n=4)
+      CYP3A4 Binary: delta = +0.048 (n=21)
+      CYP1A2 Binary: delta = +0.038 (n=26)
+      CYP2C9 Binary: delta = +0.000 (n=21)
+      CYP2C19 Binary: delta = +0.000 (n=25)
+      CYP2D6 Binary: delta = +0.000 (n=19)
+      Hepatocyte CLint: delta = -0.003 (n=11)
+
+    CC(C)[*:1]>>C[*:1]
+      Microsomal t1/2: delta = +0.129 (n=88)
+      HLM Binary: delta = -0.200 (n=55)
+      Microsomal CLint: delta = -0.255 (n=103)
+      CYP3A4 pIC50: delta = -0.166 (n=5)
+      CYP3A4 Binary: delta = +0.000 (n=8)
+      CYP1A2 Binary: delta = -0.100 (n=10)
+      CYP2C9 Binary: delta = -0.286 (n=7)
+      CYP2C19 Binary: delta = +0.000 (n=6)
+      CYP2D6 Binary: delta = +0.000 (n=10)
+      Hepatocyte CLint: delta = -0.401 (n=9)
+
+    CO[*:1]>>C[*:1]
+      Microsomal t1/2: delta = -0.040 (n=51)
+      HLM Binary: delta = -0.074 (n=27)
+      Microsomal CLint: delta = +0.084 (n=106)
+      CYP3A4 pIC50: delta = +0.198 (n=6)
+      CYP3A4 Binary: delta = +0.000 (n=37)
+      CYP1A2 Binary: delta = +0.000 (n=46)
+      CYP2C9 Binary: delta = +0.000 (n=41)
+      CYP2C19 Binary: delta = +0.029 (n=35)
+      CYP2D6 Binary: delta = +0.000 (n=20)
+      Hepatocyte CLint: delta = +0.076 (n=5)
+
+    CO[*:1]>>Cl[*:1]
+      Microsomal t1/2: delta = +0.021 (n=39)
+      HLM Binary: delta = +0.040 (n=25)
+      Microsomal CLint: delta = -0.014 (n=73)
+      CYP3A4 pIC50: delta = +0.173 (n=4)
+      CYP3A4 Binary: delta = +0.000 (n=35)
+      CYP1A2 Binary: delta = +0.033 (n=30)
+      CYP2C9 Binary: delta = +0.026 (n=38)
+      CYP2C19 Binary: delta = +0.000 (n=38)
+      CYP2D6 Binary: delta = +0.000 (n=44)
+      Hepatocyte CLint: delta = +0.102 (n=4)
+
+    c1ccc([*:1])cc1>>C[*:1]
+      Microsomal t1/2: delta = +0.194 (n=15)
+      HLM Binary: delta = -0.286 (n=7)
+      Microsomal CLint: delta = -0.731 (n=17)
+      CYP3A4 Binary: delta = +0.039 (n=77)
+      CYP1A2 Binary: delta = -0.024 (n=82)
+      CYP2C9 Binary: delta = -0.071 (n=85)
+      CYP2C19 Binary: delta = +0.058 (n=86)
+      CYP2D6 Binary: delta = -0.053 (n=95)
+      Hepatocyte CLint: delta = -0.427 (n=3)
+
+6. METHODOLOGY
+----------------------------------------
+
+  MMP Identification:
+    - Single-cut fragmentation using RDKit rdMMPA
+    - Molecules standardized: salt removal, largest fragment, canonical SMILES
+    - MW filter: 100-900 Da, >= 6 heavy atoms
+    - Property values aggregated per molecule (median)
+
+  Property Values:
+    - CYP3A4: pIC50 = -log10(IC50 in M)
+    - Microsomal CLint: log10(CLint in uL/min/mg protein)
+    - Hepatocyte CLint: log10(CLint in uL/min/million cells)
+
+  Transform Statistics:
+    - Delta = property(mol2) - property(mol1)
+    - Minimum 3 pairs required for reporting
+    - Transforms with >= 5 pairs considered high-confidence
+
+7. OUTPUT FILES
+----------------------------------------
+
+  Data:
+    data/mmp_databases/cyp1a2_binary.mmpdb
+    data/mmp_databases/cyp1a2_binary_analysis.db
+    data/mmp_databases/cyp1a2_binary_mmpdb_pairs.csv
+    data/mmp_databases/cyp1a2_binary_pairs.csv
+    data/mmp_databases/cyp1a2_binary_transforms.csv
+    data/mmp_databases/cyp2c19_binary.mmpdb
+    data/mmp_databases/cyp2c19_binary_analysis.db
+    data/mmp_databases/cyp2c19_binary_mmpdb_pairs.csv
+    data/mmp_databases/cyp2c19_binary_pairs.csv
+    data/mmp_databases/cyp2c19_binary_transforms.csv
+    data/mmp_databases/cyp2c19_pic50_analysis.db
+    data/mmp_databases/cyp2c19_pic50_pairs.csv
+    data/mmp_databases/cyp2c19_pic50_transforms.csv
+    data/mmp_databases/cyp2c9_binary.mmpdb
+    data/mmp_databases/cyp2c9_binary_analysis.db
+    data/mmp_databases/cyp2c9_binary_mmpdb_pairs.csv
+    data/mmp_databases/cyp2c9_binary_pairs.csv
+    data/mmp_databases/cyp2c9_binary_transforms.csv
+    data/mmp_databases/cyp2c9_pic50_analysis.db
+    data/mmp_databases/cyp2c9_pic50_pairs.csv
+    data/mmp_databases/cyp2c9_pic50_transforms.csv
+    data/mmp_databases/cyp2d6_binary.mmpdb
+    data/mmp_databases/cyp2d6_binary_analysis.db
+    data/mmp_databases/cyp2d6_binary_mmpdb_pairs.csv
+    data/mmp_databases/cyp2d6_binary_pairs.csv
+    data/mmp_databases/cyp2d6_binary_transforms.csv
+    data/mmp_databases/cyp2d6_pic50_analysis.db
+    data/mmp_databases/cyp2d6_pic50_pairs.csv
+    data/mmp_databases/cyp2d6_pic50_transforms.csv
+    data/mmp_databases/cyp3a4_binary.mmpdb
+    data/mmp_databases/cyp3a4_binary_analysis.db
+    data/mmp_databases/cyp3a4_binary_mmpdb_pairs.csv
+    data/mmp_databases/cyp3a4_binary_pairs.csv
+    data/mmp_databases/cyp3a4_binary_transforms.csv
+    data/mmp_databases/cyp3a4_pic50.mmpdb
+    data/mmp_databases/cyp3a4_pic50_analysis.db
+    data/mmp_databases/cyp3a4_pic50_pairs.csv
+    data/mmp_databases/cyp3a4_pic50_transforms.csv
+    data/mmp_databases/hepatocyte_clint.mmpdb
+    data/mmp_databases/hepatocyte_clint_analysis.db
+    data/mmp_databases/hepatocyte_clint_pairs.csv
+    data/mmp_databases/hepatocyte_clint_transforms.csv
+    data/mmp_databases/hepatocyte_t12_analysis.db
+    data/mmp_databases/hepatocyte_t12_pairs.csv
+    data/mmp_databases/hepatocyte_t12_transforms.csv
+    data/mmp_databases/microsomal_clint.mmpdb
+    data/mmp_databases/microsomal_clint_analysis.db
+    data/mmp_databases/microsomal_clint_pairs.csv
+    data/mmp_databases/microsomal_clint_transforms.csv
+    data/mmp_databases/microsomal_human_binary_analysis.db
+    data/mmp_databases/microsomal_human_binary_pairs.csv
+    data/mmp_databases/microsomal_human_binary_transforms.csv
+    data/mmp_databases/microsomal_t12_analysis.db
+    data/mmp_databases/microsomal_t12_pairs.csv
+    data/mmp_databases/microsomal_t12_transforms.csv
+    data/mmp_databases/mmp_build_summary.json
+
+  Analysis:
+    analysis/cross_endpoint_heatmap.png
+    analysis/cross_endpoint_transforms.csv
+    analysis/cyp1a2_binary_delta_distribution.png
+    analysis/cyp1a2_binary_impactful_transforms.png
+    analysis/cyp1a2_binary_summary_table.csv
+    analysis/cyp1a2_binary_top_transforms.png
+    analysis/cyp2c19_binary_delta_distribution.png
+    analysis/cyp2c19_binary_impactful_transforms.png
+    analysis/cyp2c19_binary_summary_table.csv
+    analysis/cyp2c19_binary_top_transforms.png
+    analysis/cyp2c19_pic50_delta_distribution.png
+    analysis/cyp2c19_pic50_impactful_transforms.png
+    analysis/cyp2c19_pic50_summary_table.csv
+    analysis/cyp2c19_pic50_top_transforms.png
+    analysis/cyp2c9_binary_delta_distribution.png
+    analysis/cyp2c9_binary_impactful_transforms.png
+    analysis/cyp2c9_binary_summary_table.csv
+    analysis/cyp2c9_binary_top_transforms.png
+    analysis/cyp2c9_pic50_delta_distribution.png
+    analysis/cyp2c9_pic50_impactful_transforms.png
+    analysis/cyp2c9_pic50_summary_table.csv
+    analysis/cyp2c9_pic50_top_transforms.png
+    analysis/cyp2d6_binary_delta_distribution.png
+    analysis/cyp2d6_binary_impactful_transforms.png
+    analysis/cyp2d6_binary_summary_table.csv
+    analysis/cyp2d6_binary_top_transforms.png
+    analysis/cyp2d6_pic50_delta_distribution.png
+    analysis/cyp2d6_pic50_impactful_transforms.png
+    analysis/cyp2d6_pic50_summary_table.csv
+    analysis/cyp2d6_pic50_top_transforms.png
+    analysis/cyp3a4_binary_delta_distribution.png
+    analysis/cyp3a4_binary_impactful_transforms.png
+    analysis/cyp3a4_binary_summary_table.csv
+    analysis/cyp3a4_binary_top_transforms.png
+    analysis/cyp3a4_pic50_delta_distribution.png
+    analysis/cyp3a4_pic50_impactful_transforms.png
+    analysis/cyp3a4_pic50_summary_table.csv
+    analysis/cyp3a4_pic50_top_transforms.png
+    analysis/hepatocyte_clint_delta_distribution.png
+    analysis/hepatocyte_clint_impactful_transforms.png
+    analysis/hepatocyte_clint_summary_table.csv
+    analysis/hepatocyte_clint_top_transforms.png
+    analysis/hepatocyte_t12_delta_distribution.png
+    analysis/hepatocyte_t12_impactful_transforms.png
+    analysis/hepatocyte_t12_summary_table.csv
+    analysis/hepatocyte_t12_top_transforms.png
+    analysis/microsomal_clint_delta_distribution.png
+    analysis/microsomal_clint_impactful_transforms.png
+    analysis/microsomal_clint_summary_table.csv
+    analysis/microsomal_clint_top_transforms.png
+    analysis/microsomal_human_binary_delta_distribution.png
+    analysis/microsomal_human_binary_impactful_transforms.png
+    analysis/microsomal_human_binary_summary_table.csv
+    analysis/microsomal_human_binary_top_transforms.png
+    analysis/microsomal_t12_delta_distribution.png
+    analysis/microsomal_t12_impactful_transforms.png
+    analysis/microsomal_t12_summary_table.csv
+    analysis/microsomal_t12_top_transforms.png
+    analysis/overview_stats.csv

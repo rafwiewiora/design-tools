@@ -1,0 +1,126 @@
+==============================================================================
+  ADME MODEL COMPARISON REPORT
+==============================================================================
+
+Models compared:
+  1. XGBoost    - Morgan FP (2048) + RDKit descriptors (196) + MACCS keys
+                  Optuna-tuned (40 trials), 5-fold stratified CV
+  2. LightGBM   - Same features, Optuna-tuned (40 trials), 5-fold stratified CV
+  3. Chemprop   - Directed Message Passing Neural Network (D-MPNN)
+                  Ensemble of 3 models, 80/10/10 random split
+
+------------------------------------------------------------------------------
+  DATASET SIZES
+------------------------------------------------------------------------------
+  CYP3A4 Inhibition               12,254 molecules
+  CYP3A4 pIC50                       860 molecules
+  CYP1A2 Inhibition               12,534 molecules
+  CYP2C9 Inhibition               12,041 molecules
+  CYP2C19 Inhibition              12,614 molecules
+  CYP2D6 Inhibition               13,075 molecules
+  Microsomal CLint                20,098 molecules
+  HLM Stability                    5,974 molecules
+  Hepatocyte CLint                 2,862 molecules
+  CYP2C9 pIC50                     5,706 molecules
+  CYP2C19 pIC50                    3,580 molecules
+  CYP2D6 pIC50                     6,511 molecules
+
+------------------------------------------------------------------------------
+  CLASSIFICATION ENDPOINTS
+------------------------------------------------------------------------------
+
+  Endpoint                  Model                     AUC      MCC       F1
+  --------------------------------------------------------------------------
+  CYP3A4 Inhibition         LightGBM               0.9174   0.6629        - *
+                            XGBoost                0.9171   0.6618        -
+                            Chemprop D-MPNN        0.9093   0.6800   0.8074
+
+  CYP1A2 Inhibition         Chemprop D-MPNN        0.9521   0.7921   0.8742 *
+                            LightGBM               0.9421   0.7366        -
+                            XGBoost                0.9420   0.7297        -
+
+  CYP2C9 Inhibition         Chemprop D-MPNN        0.9158   0.6413   0.7387 *
+                            XGBoost                0.9082   0.6436   0.7596
+                            LightGBM               0.9082   0.6462   0.7626
+
+  CYP2C19 Inhibition        Chemprop D-MPNN        0.9293   0.7065   0.8126 *
+                            XGBoost                0.9039   0.6557   0.8232
+                            LightGBM               0.9030   0.6669   0.8233
+
+  CYP2D6 Inhibition         Chemprop D-MPNN        0.9103   0.6425   0.7037 *
+                            XGBoost                0.8912   0.5896   0.6677
+                            LightGBM               0.8893   0.5774   0.6275
+
+  HLM Stability             XGBoost                0.8755   0.5691   0.7326 *
+                            LightGBM               0.8726   0.5816   0.7141
+                            Chemprop D-MPNN        0.8648   0.5892   0.7456
+
+  * = best model for endpoint
+
+------------------------------------------------------------------------------
+  REGRESSION ENDPOINTS
+------------------------------------------------------------------------------
+
+  Endpoint                  Model                      R²     RMSE      MAE
+  --------------------------------------------------------------------------
+  CYP3A4 pIC50              XGBoost                0.5750   0.4699        - *
+                            LightGBM               0.5649   0.4754        -
+                            Chemprop D-MPNN       -0.0179   0.7142   0.5006
+
+  CYP2C9 pIC50              LightGBM               0.4881   0.4669   0.3150 *
+                            XGBoost                0.4644   0.4775   0.3329
+                            Chemprop D-MPNN        0.3678   0.4959   0.3539
+
+  CYP2C19 pIC50             Chemprop D-MPNN        0.4840   0.4937   0.3506 *
+                            XGBoost                0.4035   0.4844   0.3211
+                            LightGBM               0.4001   0.4858   0.3256
+
+  CYP2D6 pIC50              LightGBM               0.5832   0.4804   0.3195 *
+                            XGBoost                0.5782   0.4833   0.3224
+                            Chemprop D-MPNN        0.5703   0.4826   0.3524
+
+  Microsomal CLint          Chemprop D-MPNN        0.7193   0.5150   0.3443 *
+                            LightGBM               0.6182   0.5707   0.3590
+                            XGBoost                0.6157   0.5725   0.3617
+
+  Hepatocyte CLint          XGBoost                0.5278   0.4778   0.3446 *
+                            LightGBM               0.5185   0.4824   0.3413
+                            Chemprop D-MPNN        0.4418   0.5079   0.3528
+
+  * = best model for endpoint
+
+==============================================================================
+  KEY FINDINGS
+==============================================================================
+
+  Model wins (best on endpoint):
+    Chemprop D-MPNN       6 total (4 classification, 2 regression)
+    LightGBM              3 total (1 classification, 2 regression)
+    XGBoost               3 total (1 classification, 2 regression)
+
+  Average classification metrics:
+    XGBoost               avg AUC=0.9063  avg MCC=0.6416  (n=6 endpoints)
+    LightGBM              avg AUC=0.9054  avg MCC=0.6453  (n=6 endpoints)
+    Chemprop D-MPNN       avg AUC=0.9136  avg MCC=0.6753  (n=6 endpoints)
+
+  Average regression metrics:
+    XGBoost               avg R²=0.5274  avg RMSE=0.4943  (n=6 endpoints)
+    LightGBM              avg R²=0.5288  avg RMSE=0.4936  (n=6 endpoints)
+    Chemprop D-MPNN       avg R²=0.4275  avg RMSE=0.5349  (n=6 endpoints)
+
+------------------------------------------------------------------------------
+  OBSERVATIONS
+------------------------------------------------------------------------------
+
+  CYP1A2 Inhibition: Chemprop leads by 0.0100 AUC
+  CYP2C19 Inhibition: Chemprop leads by 0.0254 AUC
+  CYP2D6 Inhibition: Chemprop leads by 0.0191 AUC
+  HLM Stability: Classical ML leads by 0.0106 AUC
+  CYP3A4 pIC50: Classical ML leads by 0.5929 R²
+  Microsomal CLint: Chemprop leads by 0.1012 R²
+  Hepatocyte CLint: Classical ML leads by 0.0859 R²
+  CYP2C9 pIC50: Classical ML leads by 0.1203 R²
+  CYP2C19 pIC50: Chemprop leads by 0.0805 R²
+  CYP2D6 pIC50: Classical ML leads by 0.0130 R²
+
+==============================================================================

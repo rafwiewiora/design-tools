@@ -1,0 +1,179 @@
+{
+  "cyp3a4_binary": {
+    "task_name": "cyp3a4_binary",
+    "task_type": "classification",
+    "n_train": 9803,
+    "n_val": 1225,
+    "n_test": 1226,
+    "ensemble_size": 3,
+    "epochs": 30,
+    "target_columns": [
+      "inhibitor"
+    ],
+    "test_inhibitor": {
+      "roc_auc": 0.9092588727965831,
+      "accuracy": 0.8466557911908646,
+      "f1": 0.8073770491803278,
+      "mcc": 0.6800492345644878
+    }
+  },
+  "cyp3a4_pic50": {
+    "task_name": "cyp3a4_pic50",
+    "task_type": "regression",
+    "n_train": 688,
+    "n_val": 86,
+    "n_test": 86,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "pvalue"
+    ],
+    "test_pvalue": {
+      "r2": -0.017948005651919896,
+      "rmse": 0.7141696164943843,
+      "mae": 0.5006113504205524
+    }
+  },
+  "microsomal_clint": {
+    "task_name": "microsomal_clint",
+    "task_type": "regression",
+    "n_train": 14033,
+    "n_val": 1754,
+    "n_test": 1755,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "log_clint"
+    ],
+    "test_log_clint": {
+      "r2": 0.7193293644696845,
+      "rmse": 0.5150087889107091,
+      "mae": 0.3442709381375466
+    }
+  },
+  "hlm_binary": {
+    "task_name": "hlm_binary",
+    "task_type": "classification",
+    "n_train": 4779,
+    "n_val": 597,
+    "n_test": 598,
+    "ensemble_size": 3,
+    "epochs": 30,
+    "target_columns": [
+      "stable"
+    ],
+    "test_stable": {
+      "roc_auc": 0.8648483135481441,
+      "accuracy": 0.8060200668896321,
+      "f1": 0.7456140350877193,
+      "mcc": 0.5891720434523968
+    }
+  },
+  "hepatocyte_clint": {
+    "task_name": "hepatocyte_clint",
+    "task_type": "regression",
+    "n_train": 1699,
+    "n_val": 212,
+    "n_test": 213,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "log_clint"
+    ],
+    "test_log_clint": {
+      "r2": 0.4418152158025983,
+      "rmse": 0.5079252252786183,
+      "mae": 0.3528073609844482
+    }
+  },
+  "cyp_panel_multitask": {
+    "task_name": "cyp_panel_multitask",
+    "task_type": "classification",
+    "n_train": 4896,
+    "n_val": 612,
+    "n_test": 612,
+    "ensemble_size": 3,
+    "epochs": 30,
+    "target_columns": [
+      "CYP1A2",
+      "CYP2C19",
+      "CYP2C9",
+      "CYP2D6"
+    ],
+    "test_CYP1A2": {
+      "roc_auc": 0.9521379845821085,
+      "accuracy": 0.9003267973856209,
+      "f1": 0.8742268041237113,
+      "mcc": 0.7921039474853578
+    },
+    "test_CYP2C19": {
+      "roc_auc": 0.9293308173784978,
+      "accuracy": 0.8643790849673203,
+      "f1": 0.8126410835214447,
+      "mcc": 0.706498812897883
+    },
+    "test_CYP2C9": {
+      "roc_auc": 0.9157638283972125,
+      "accuracy": 0.8578431372549019,
+      "f1": 0.7387387387387387,
+      "mcc": 0.6412622869154202
+    },
+    "test_CYP2D6": {
+      "roc_auc": 0.9103490508266994,
+      "accuracy": 0.8954248366013072,
+      "f1": 0.7037037037037037,
+      "mcc": 0.6425247213510183
+    }
+  },
+  "cyp2c9_pic50": {
+    "task_name": "cyp2c9_pic50",
+    "task_type": "regression",
+    "n_train": 4564,
+    "n_val": 571,
+    "n_test": 571,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "pIC50"
+    ],
+    "test_pIC50": {
+      "r2": 0.3678303417889539,
+      "rmse": 0.4958664158729991,
+      "mae": 0.3538572759467936
+    }
+  },
+  "cyp2c19_pic50": {
+    "task_name": "cyp2c19_pic50",
+    "task_type": "regression",
+    "n_train": 2864,
+    "n_val": 358,
+    "n_test": 358,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "pIC50"
+    ],
+    "test_pIC50": {
+      "r2": 0.4839561571305081,
+      "rmse": 0.49365412663766584,
+      "mae": 0.35055310056691563
+    }
+  },
+  "cyp2d6_pic50": {
+    "task_name": "cyp2d6_pic50",
+    "task_type": "regression",
+    "n_train": 5208,
+    "n_val": 651,
+    "n_test": 652,
+    "ensemble_size": 3,
+    "epochs": 50,
+    "target_columns": [
+      "pIC50"
+    ],
+    "test_pIC50": {
+      "r2": 0.5702630470231888,
+      "rmse": 0.4825874846274316,
+      "mae": 0.3524278973185226
+    }
+  }
+}

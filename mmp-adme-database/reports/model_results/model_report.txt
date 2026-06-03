@@ -1,0 +1,469 @@
+======================================================================
+ADME PREDICTION MODEL REPORT
+======================================================================
+
+Features: Morgan fingerprints (2048-bit, radius 2) + RDKit 2D descriptors + MACCS keys
+Optimization: Optuna Bayesian hyperparameter optimization
+Validation: 5-fold cross-validation
+
+--------------------------------------------------
+Endpoint: cyp3a4_binary
+Task: classification
+Molecules: 12254
+Class balance: {'0': 7150, '1': 5104}
+
+  XGBoost:
+    roc_auc: 0.9171
+    mcc: 0.6618
+    f1: 0.0000
+    accuracy: 0.0000
+    Top features:
+
+  LightGBM:
+    roc_auc: 0.9174
+    mcc: 0.6629
+    f1: 0.0000
+    accuracy: 0.0000
+    Top features:
+
+  >>> Best model: LightGBM
+
+--------------------------------------------------
+Endpoint: cyp3a4_pic50
+Task: regression
+Molecules: 860
+Value range: [3.12, 10.30]
+Mean +/- Std: 5.18 +/- 0.72
+
+  XGBoost:
+    r2: 0.5750
+    rmse: 0.4699
+    mae: 0.0000
+    Top features:
+
+  LightGBM:
+    r2: 0.5649
+    rmse: 0.4754
+    mae: 0.0000
+    Top features:
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: cyp1a2_binary
+Task: classification
+Molecules: 12534
+Class balance: {'0': 6709, '1': 5825}
+
+  XGBoost:
+    roc_auc: 0.9420
+    mcc: 0.7297
+    f1: 0.0000
+    accuracy: 0.0000
+    Top features:
+
+  LightGBM:
+    roc_auc: 0.9421
+    mcc: 0.7366
+    f1: 0.0000
+    accuracy: 0.0000
+    Top features:
+
+  >>> Best model: LightGBM
+
+--------------------------------------------------
+Endpoint: cyp2c9_binary
+Task: classification
+Molecules: 12041
+Class balance: {'0': 7998, '1': 4043}
+
+  XGBoost:
+    roc_auc: 0.9082
+    accuracy: 0.8429
+    balanced_accuracy: 0.8173
+    precision: 0.7810
+    recall: 0.7393
+    f1: 0.7596
+    mcc: 0.6436
+    Top features:
+      MACCS_125: 0.0358
+      AromaticRings: 0.0074
+      Morgan_286: 0.0058
+      Morgan_1162: 0.0051
+      Morgan_490: 0.0050
+      Morgan_1843: 0.0044
+      MACCS_45: 0.0043
+      Morgan_714: 0.0040
+      Morgan_587: 0.0039
+      MACCS_25: 0.0039
+
+  LightGBM:
+    roc_auc: 0.9082
+    accuracy: 0.8435
+    balanced_accuracy: 0.8200
+    precision: 0.7773
+    recall: 0.7485
+    f1: 0.7626
+    mcc: 0.6462
+    Top features:
+      LogP: 2593.0000
+      MaxPartialCharge: 2061.0000
+      BalabanJ: 1963.0000
+      FractionCSP3: 1853.0000
+      HallKierAlpha: 1719.0000
+      TPSA: 1680.0000
+      BertzCT: 1662.0000
+      MinPartialCharge: 1436.0000
+      Kappa2: 1342.0000
+      MolWt: 1254.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: cyp2c19_binary
+Task: classification
+Molecules: 12614
+Class balance: {'0': 6800, '1': 5814}
+
+  XGBoost:
+    roc_auc: 0.9039
+    accuracy: 0.8214
+    balanced_accuracy: 0.8272
+    precision: 0.7570
+    recall: 0.9021
+    f1: 0.8232
+    mcc: 0.6557
+    Top features:
+      MACCS_125: 0.0204
+      Morgan_1162: 0.0127
+      Morgan_1730: 0.0095
+      Morgan_1032: 0.0089
+      MACCS_139: 0.0085
+      Morgan_1750: 0.0069
+      Morgan_490: 0.0055
+      Morgan_1690: 0.0051
+      Morgan_323: 0.0050
+      AromaticRings: 0.0042
+
+  LightGBM:
+    roc_auc: 0.9030
+    accuracy: 0.8338
+    balanced_accuracy: 0.8342
+    precision: 0.8070
+    recall: 0.8402
+    f1: 0.8233
+    mcc: 0.6669
+    Top features:
+      LogP: 1229.0000
+      TPSA: 951.0000
+      MinPartialCharge: 878.0000
+      MaxPartialCharge: 865.0000
+      BalabanJ: 844.0000
+      FractionCSP3: 809.0000
+      Kappa2: 800.0000
+      HallKierAlpha: 754.0000
+      BertzCT: 704.0000
+      MR: 635.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: cyp2d6_binary
+Task: classification
+Molecules: 13075
+Class balance: {'0': 10564, '1': 2511}
+
+  XGBoost:
+    roc_auc: 0.8912
+    accuracy: 0.8734
+    balanced_accuracy: 0.7929
+    precision: 0.6733
+    recall: 0.6623
+    f1: 0.6677
+    mcc: 0.5896
+    Top features:
+      Morgan_650: 0.0130
+      Morgan_1791: 0.0062
+      MACCS_100: 0.0041
+      MACCS_154: 0.0035
+      Morgan_1349: 0.0034
+      MACCS_162: 0.0034
+      MACCS_82: 0.0033
+      Morgan_1187: 0.0033
+      Morgan_1955: 0.0031
+      Morgan_1581: 0.0031
+
+  LightGBM:
+    roc_auc: 0.8893
+    accuracy: 0.8812
+    balanced_accuracy: 0.7439
+    precision: 0.7889
+    recall: 0.5209
+    f1: 0.6275
+    mcc: 0.5774
+    Top features:
+      LogP: 1553.0000
+      TPSA: 1269.0000
+      MaxPartialCharge: 1195.0000
+      BalabanJ: 1181.0000
+      MinPartialCharge: 1150.0000
+      FractionCSP3: 1109.0000
+      Kappa2: 1050.0000
+      HallKierAlpha: 1046.0000
+      MolWt: 924.0000
+      MR: 881.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: microsomal_clint
+Task: regression
+Molecules: 20098
+Value range: [-5.00, 6.28]
+Mean +/- Std: 1.39 +/- 0.92
+
+  XGBoost:
+    r2: 0.6157
+    rmse: 0.5725
+    mae: 0.3617
+    Top features:
+      Morgan_995: 0.0070
+      Morgan_498: 0.0057
+      Morgan_1323: 0.0053
+      Morgan_1328: 0.0051
+      Morgan_137: 0.0049
+      Morgan_213: 0.0048
+      Morgan_1180: 0.0047
+      Morgan_426: 0.0045
+      Morgan_1768: 0.0043
+      Morgan_380: 0.0041
+
+  LightGBM:
+    r2: 0.6182
+    rmse: 0.5707
+    mae: 0.3590
+    Top features:
+      LogP: 1203.0000
+      FractionCSP3: 862.0000
+      BalabanJ: 856.0000
+      TPSA: 823.0000
+      MinPartialCharge: 787.0000
+      HallKierAlpha: 710.0000
+      MaxPartialCharge: 709.0000
+      BertzCT: 696.0000
+      Kappa2: 602.0000
+      MR: 581.0000
+
+  >>> Best model: LightGBM
+
+--------------------------------------------------
+Endpoint: hlm_binary
+Task: classification
+Molecules: 5974
+Class balance: {'0': 3846, '1': 2128}
+
+  XGBoost:
+    roc_auc: 0.8755
+    accuracy: 0.7908
+    balanced_accuracy: 0.7938
+    precision: 0.6724
+    recall: 0.8045
+    f1: 0.7326
+    mcc: 0.5691
+    Top features:
+      Morgan_188: 0.0092
+      Morgan_669: 0.0067
+      Morgan_344: 0.0053
+      Morgan_702: 0.0044
+      Morgan_1304: 0.0041
+      Morgan_2010: 0.0040
+      Morgan_1711: 0.0036
+      Morgan_1189: 0.0036
+      Morgan_364: 0.0034
+      Morgan_175: 0.0030
+
+  LightGBM:
+    roc_auc: 0.8726
+    accuracy: 0.8129
+    balanced_accuracy: 0.7778
+    precision: 0.7834
+    recall: 0.6560
+    f1: 0.7141
+    mcc: 0.5816
+    Top features:
+      LogP: 1347.0000
+      FractionCSP3: 924.0000
+      BalabanJ: 911.0000
+      HallKierAlpha: 898.0000
+      TPSA: 857.0000
+      BertzCT: 759.0000
+      Kappa2: 758.0000
+      MinPartialCharge: 745.0000
+      MaxPartialCharge: 737.0000
+      MolWt: 563.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: hepatocyte_clint
+Task: regression
+Molecules: 2862
+Value range: [-2.96, 4.41]
+Mean +/- Std: 1.14 +/- 0.70
+
+  XGBoost:
+    r2: 0.5278
+    rmse: 0.4778
+    mae: 0.3446
+    Top features:
+      Morgan_1381: 0.0186
+      Morgan_68: 0.0092
+      Morgan_670: 0.0080
+      Morgan_2014: 0.0072
+      Morgan_82: 0.0067
+      Morgan_188: 0.0066
+      Morgan_2035: 0.0066
+      Morgan_1618: 0.0063
+      Morgan_1246: 0.0062
+      Morgan_633: 0.0057
+
+  LightGBM:
+    r2: 0.5185
+    rmse: 0.4824
+    mae: 0.3413
+    Top features:
+      LogP: 1056.0000
+      BalabanJ: 754.0000
+      MinPartialCharge: 722.0000
+      TPSA: 697.0000
+      HallKierAlpha: 686.0000
+      MaxPartialCharge: 658.0000
+      BertzCT: 656.0000
+      FractionCSP3: 633.0000
+      Kappa2: 602.0000
+      MolWt: 533.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: cyp2c9_pic50
+Task: regression
+Molecules: 5706
+Value range: [4.00, 9.00]
+Mean +/- Std: 5.00 +/- 0.65
+
+  XGBoost:
+    r2: 0.4644
+    rmse: 0.4775
+    mae: 0.3329
+    Top features:
+      Morgan_53: 0.0073
+      Morgan_1098: 0.0065
+      Morgan_1763: 0.0059
+      Morgan_539: 0.0058
+      Morgan_654: 0.0052
+      Morgan_85: 0.0050
+      Morgan_1085: 0.0043
+      Morgan_487: 0.0042
+      MACCS_64: 0.0039
+      Morgan_1007: 0.0039
+
+  LightGBM:
+    r2: 0.4881
+    rmse: 0.4669
+    mae: 0.3150
+    Top features:
+      LogP: 2202.0000
+      BalabanJ: 1640.0000
+      FractionCSP3: 1591.0000
+      TPSA: 1536.0000
+      MinPartialCharge: 1471.0000
+      HallKierAlpha: 1396.0000
+      Kappa2: 1355.0000
+      MolWt: 1327.0000
+      MaxPartialCharge: 1299.0000
+      BertzCT: 1294.0000
+
+  >>> Best model: LightGBM
+
+--------------------------------------------------
+Endpoint: cyp2c19_pic50
+Task: regression
+Molecules: 3580
+Value range: [4.00, 8.34]
+Mean +/- Std: 4.96 +/- 0.63
+
+  XGBoost:
+    r2: 0.4035
+    rmse: 0.4844
+    mae: 0.3211
+    Top features:
+      Morgan_1763: 0.0079
+      Morgan_1002: 0.0067
+      Morgan_1957: 0.0062
+      Morgan_1592: 0.0059
+      Morgan_1315: 0.0059
+      Morgan_1509: 0.0056
+      Morgan_1414: 0.0044
+      Morgan_1884: 0.0043
+      Morgan_539: 0.0043
+      Morgan_1872: 0.0043
+
+  LightGBM:
+    r2: 0.4001
+    rmse: 0.4858
+    mae: 0.3256
+    Top features:
+      LogP: 840.0000
+      MinPartialCharge: 650.0000
+      FractionCSP3: 625.0000
+      BalabanJ: 621.0000
+      TPSA: 585.0000
+      MaxPartialCharge: 550.0000
+      HallKierAlpha: 547.0000
+      BertzCT: 532.0000
+      Kappa2: 474.0000
+      Kappa1: 430.0000
+
+  >>> Best model: XGBoost
+
+--------------------------------------------------
+Endpoint: cyp2d6_pic50
+Task: regression
+Molecules: 6511
+Value range: [4.00, 8.70]
+Mean +/- Std: 5.03 +/- 0.74
+
+  XGBoost:
+    r2: 0.5782
+    rmse: 0.4833
+    mae: 0.3224
+    Top features:
+      Morgan_810: 0.0210
+      Morgan_1989: 0.0114
+      Morgan_631: 0.0104
+      Morgan_765: 0.0096
+      Morgan_658: 0.0084
+      Morgan_1877: 0.0083
+      Morgan_1199: 0.0065
+      Morgan_1353: 0.0065
+      Morgan_1850: 0.0059
+      Morgan_1178: 0.0059
+
+  LightGBM:
+    r2: 0.5832
+    rmse: 0.4804
+    mae: 0.3195
+    Top features:
+      LogP: 2251.0000
+      BalabanJ: 1816.0000
+      MinPartialCharge: 1544.0000
+      FractionCSP3: 1497.0000
+      BertzCT: 1384.0000
+      TPSA: 1383.0000
+      MaxPartialCharge: 1368.0000
+      Kappa2: 1333.0000
+      MolWt: 1299.0000
+      MR: 1249.0000
+
+  >>> Best model: LightGBM

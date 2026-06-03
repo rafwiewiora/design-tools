@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMP-ADME Explorer</title>
+<style>
+/* -- Design tokens -------------------------------------------------------- */
+:root {
+  --blue: #2563eb; --blue-dark: #1d4ed8; --blue-light: #dbeafe;
+  --green: #059669; --green-light: #d1fae5;
+  --amber: #d97706; --amber-light: #fef3c7;
+  --red: #dc2626; --red-light: #fee2e2;
+  --purple: #7c3aed; --purple-light: #ede9fe;
+  --slate-50: #f8fafc; --slate-100: #f1f5f9; --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1; --slate-400: #94a3b8; --slate-500: #64748b;
+  --slate-600: #475569; --slate-700: #334155; --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --radius: 8px; --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,.06), 0 4px 6px rgba(0,0,0,.03);
+}
+
+/* -- Reset & base --------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--slate-50); color: var(--slate-800);
+  line-height: 1.5; font-size: 14px;
+}
+button { cursor: pointer; font-family: inherit; }
+input, select { font-family: inherit; font-size: inherit; }
+
+/* -- Header --------------------------------------------------------------- */
+header {
+  background: linear-gradient(135deg, var(--slate-900) 0%, #1e3a5f 100%);
+  color: white; padding: 0 24px; display: flex; align-items: center;
+  height: 56px; position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+header .logo { font-size: 18px; font-weight: 700; letter-spacing: -.3px; white-space: nowrap; }
+header .logo span { color: var(--blue); font-weight: 400; opacity: .8; }
+header nav { display: flex; gap: 2px; margin-left: 40px; }
+header nav button {
+  background: none; border: none; color: rgba(255,255,255,.6);
+  padding: 16px 18px; font-size: 13px; font-weight: 500;
+  border-bottom: 2px solid transparent; transition: all .15s;
+}
+header nav button:hover { color: rgba(255,255,255,.85); }
+header nav button.active { color: white; border-bottom-color: var(--blue); }
+
+/* -- Main layout ---------------------------------------------------------- */
+main { max-width: 1440px; margin: 0 auto; padding: 24px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* -- Analyze tab ---------------------------------------------------------- */
+.analyze-layout { display: grid; grid-template-columns: 420px 1fr; gap: 24px; }
+@media (max-width: 960px) { .analyze-layout { grid-template-columns: 1fr; } }
+
+/* Input panel */
+.input-panel {
+  background: white; border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow); border: 1px solid var(--slate-200);
+  position: sticky; top: 80px; align-self: start;
+}
+.input-panel h3 {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--slate-500); margin-bottom: 12px;
+}
+#ketcher-frame {
+  width: 100%; height: 340px; border: 1px solid var(--slate-200);
+  border-radius: var(--radius); margin-bottom: 12px;
+}
+.smiles-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.smiles-input-row input {
+  flex: 1; padding: 10px 12px; border: 1px solid var(--slate-300);
+  border-radius: var(--radius); font-size: 13px; font-family: 'SF Mono', monospace;
+  transition: border-color .15s;
+}
+.smiles-input-row input:focus {
+  outline: none; border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.btn-primary {
+  background: var(--blue); color: white; border: none;
+  padding: 10px 24px; border-radius: var(--radius); font-weight: 600;
+  font-size: 14px; width: 100%; transition: background .15s;
+}
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.btn-sm {
+  background: var(--blue); color: white; border: none;
+  padding: 6px 16px; border-radius: var(--radius); font-weight: 500;
+  font-size: 12px; transition: background .15s;
+}
+.btn-sm:hover { background: var(--blue-dark); }
+.btn-outline {
+  background: white; color: var(--slate-600); border: 1px solid var(--slate-300);
+  padding: 6px 14px; border-radius: var(--radius); font-weight: 500;
+  font-size: 12px; transition: all .15s;
+}
+.btn-outline:hover { background: var(--slate-50); border-color: var(--slate-400); }
+.btn-outline.active { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+.examples { margin-top: 16px; }
+.examples-label { font-size: 12px; color: var(--slate-500); margin-bottom: 6px; }
+.example-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.example-chip {
+  background: var(--slate-100); border: 1px solid var(--slate-200);
+  border-radius: 20px; padding: 4px 12px; font-size: 12px;
+  color: var(--slate-600); cursor: pointer; transition: all .15s;
+}
+.example-chip:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+.mol-preview {
+  margin: 12px 0; text-align: center; min-height: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+.mol-preview svg { max-width: 100%; height: auto; }
+
+/* Results panel */
+.results-panel { min-width: 0; }
+.results-empty {
+  background: white; border-radius: var(--radius-lg); padding: 60px 40px;
+  text-align: center; box-shadow: var(--shadow); border: 1px solid var(--slate-200);
+}
+.results-empty h2 { font-size: 20px; color: var(--slate-700); margin-bottom: 8px; }
+.results-empty p { color: var(--slate-500); max-width: 400px; margin: 0 auto; }
+
+/* Loading state */
+.loading-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.3);
+  z-index: 200; align-items: center; justify-content: center;
+}
+.loading-overlay.active { display: flex; }
+.loading-box {
+  background: white; padding: 32px 48px; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); text-align: center;
+}
+.spinner {
+  width: 36px; height: 36px; border: 3px solid var(--slate-200);
+  border-top-color: var(--blue); border-radius: 50%;
+  animation: spin .8s linear infinite; margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* -- Result sections ------------------------------------------------------ */
+.result-section {
+  background: white; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); border: 1px solid var(--slate-200);
+  margin-bottom: 20px; overflow: hidden;
+}
+.result-section-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--slate-200);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; user-select: none;
+}
+.result-section-header h2 {
+  font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+}
+.result-section-header .badge {
+  background: var(--blue-light); color: var(--blue); font-size: 12px;
+  padding: 2px 8px; border-radius: 10px; font-weight: 600;
+}
+.result-section-body { padding: 20px; }
+.result-section.collapsed .result-section-body { display: none; }
+.section-chevron { color: var(--slate-400); transition: transform .2s; font-size: 18px; }
+.result-section.collapsed .section-chevron { transform: rotate(-90deg); }
+
+/* -- Overview cards -------------------------------------------------------- */
+.overview-grid { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+.mol-display { text-align: center; }
+.mol-display svg { max-width: 200px; }
+.props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.prop-card {
+  background: var(--slate-50); border-radius: var(--radius); padding: 10px 12px;
+  text-align: center;
+}
+.prop-card .value { font-size: 18px; font-weight: 700; color: var(--slate-800); }
+.prop-card .label { font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+
+/* -- Prediction cards ----------------------------------------------------- */
+.pred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.pred-card {
+  border-radius: var(--radius); padding: 14px 16px;
+  border-left: 4px solid var(--slate-300);
+}
+.pred-card.low-risk { border-left-color: var(--green); background: var(--green-light); }
+.pred-card.medium-risk { border-left-color: var(--amber); background: var(--amber-light); }
+.pred-card.high-risk { border-left-color: var(--red); background: var(--red-light); }
+.pred-card .pred-label { font-size: 12px; font-weight: 600; color: var(--slate-600); }
+.pred-card .pred-value { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.pred-card .pred-desc { font-size: 11px; color: var(--slate-500); }
+.pred-card .pred-model { font-size: 10px; color: var(--slate-400); margin-top: 4px; }
+
+/* -- Design ideas --------------------------------------------------------- */
+.ideas-toolbar {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.ideas-toolbar label { font-size: 12px; color: var(--slate-500); }
+.ideas-toolbar select {
+  padding: 5px 10px; border: 1px solid var(--slate-300);
+  border-radius: var(--radius); font-size: 12px; background: white;
+}
+.idea-card {
+  border: 1px solid var(--slate-200); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 12px; transition: box-shadow .15s;
+}
+.idea-card:hover { box-shadow: var(--shadow-md); }
+.idea-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.idea-arrow { color: var(--slate-400); font-size: 20px; flex-shrink: 0; }
+.idea-frag { text-align: center; min-width: 100px; }
+.idea-frag svg { max-width: 120px; height: auto; }
+.idea-frag .frag-label { font-size: 11px; color: var(--slate-500); font-family: monospace; }
+.idea-effects { display: flex; flex-wrap: wrap; gap: 6px; }
+.effect-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500;
+}
+.effect-tag.beneficial { background: var(--green-light); color: var(--green); }
+.effect-tag.detrimental { background: var(--red-light); color: var(--red); }
+.effect-tag.neutral { background: var(--slate-100); color: var(--slate-500); }
+.idea-meta { font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+/* -- Fragment grid -------------------------------------------------------- */
+.frag-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.frag-item {
+  border: 1px solid var(--slate-200); border-radius: var(--radius);
+  padding: 10px; text-align: center; width: 150px; cursor: pointer;
+  transition: all .2s;
+}
+.frag-item:hover {
+  border-color: var(--blue); box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.frag-item.active { border-color: var(--blue); background: var(--blue-light); }
+.frag-item svg { max-width: 120px; height: auto; }
+.frag-item .frag-info { font-size: 11px; color: var(--slate-500); margin-top: 4px; }
+.frag-item .frag-count { font-size: 12px; font-weight: 600; color: var(--blue); }
+.frag-item .frag-click-hint {
+  font-size: 10px; color: var(--slate-400); margin-top: 2px;
+}
+
+/* -- Fragment transform detail panel -------------------------------------- */
+.frag-detail-panel {
+  border: 1px solid var(--blue); border-radius: var(--radius-lg);
+  background: var(--slate-50); margin-top: 16px; overflow: hidden;
+}
+.frag-detail-header {
+  padding: 14px 20px; background: var(--blue-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.frag-detail-header h3 {
+  font-size: 14px; font-weight: 600; color: var(--blue-dark);
+  display: flex; align-items: center; gap: 8px;
+}
+.frag-detail-body { padding: 16px 20px; }
+.frag-detail-toolbar {
+  display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;
+}
+.frag-detail-toolbar label { font-size: 12px; color: var(--slate-500); }
+.frag-detail-toolbar select {
+  padding: 5px 10px; border: 1px solid var(--slate-300);
+  border-radius: var(--radius); font-size: 12px; background: white;
+}
+
+/* -- MMP pairs ------------------------------------------------------------ */
+.mmp-endpoint { margin-bottom: 16px; }
+.mmp-endpoint-header {
+  font-size: 13px; font-weight: 600; color: var(--slate-700);
+  padding: 8px 0; border-bottom: 1px solid var(--slate-200); margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.mmp-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.mmp-table th {
+  text-align: left; padding: 6px 8px; color: var(--slate-500);
+  font-weight: 500; border-bottom: 1px solid var(--slate-200);
+  cursor: pointer; user-select: none;
+}
+.mmp-table th:hover { color: var(--slate-700); }
+.mmp-table th .sort-arrow { font-size: 10px; margin-left: 2px; }
+.mmp-table td { padding: 6px 8px; border-bottom: 1px solid var(--slate-100); }
+.mmp-table td.smiles { font-family: monospace; font-size: 11px; max-width: 280px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mmp-table .delta-pos { color: var(--red); font-weight: 600; }
+.mmp-table .delta-neg { color: var(--green); font-weight: 600; }
+
+/* -- Explorer tab --------------------------------------------------------- */
+.explorer-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+.explorer-sidebar {
+  background: white; border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow); border: 1px solid var(--slate-200);
+  position: sticky; top: 80px; align-self: start;
+}
+.endpoint-list { list-style: none; }
+.endpoint-list li {
+  padding: 8px 12px; border-radius: var(--radius); cursor: pointer;
+  font-size: 13px; color: var(--slate-600); margin-bottom: 2px;
+  transition: all .15s; display: flex; justify-content: space-between;
+}
+.endpoint-list li:hover { background: var(--slate-50); }
+.endpoint-list li.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+.endpoint-list .ep-count { font-size: 11px; color: var(--slate-400); }
+.explorer-content {
+  background: white; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); border: 1px solid var(--slate-200); overflow: hidden;
+}
+.explorer-toolbar {
+  padding: 12px 20px; border-bottom: 1px solid var(--slate-200);
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.explorer-toolbar label { font-size: 12px; color: var(--slate-500); }
+.explorer-toolbar select, .explorer-toolbar input[type="number"] {
+  padding: 6px 10px; border: 1px solid var(--slate-300); border-radius: var(--radius);
+  font-size: 13px;
+}
+.explorer-search-bar {
+  padding: 12px 20px; border-bottom: 1px solid var(--slate-200);
+  background: var(--slate-50); display: flex; gap: 10px; align-items: center;
+}
+.explorer-search-bar input {
+  flex: 1; padding: 8px 12px; border: 1px solid var(--slate-300);
+  border-radius: var(--radius); font-size: 13px; font-family: 'SF Mono', monospace;
+}
+.explorer-search-bar input:focus {
+  outline: none; border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.transform-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.transform-table th {
+  text-align: left; padding: 10px 16px; font-weight: 600;
+  color: var(--slate-500); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .5px; border-bottom: 2px solid var(--slate-200);
+  cursor: pointer; user-select: none;
+}
+.transform-table th:hover { color: var(--slate-700); }
+.transform-table td { padding: 10px 16px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+.transform-table tr:hover { background: var(--slate-50); }
+.transform-cell { display: flex; align-items: center; gap: 8px; }
+.transform-cell svg { flex-shrink: 0; }
+.transform-cell .arrow { color: var(--slate-400); }
+
+/* -- Compare tab ---------------------------------------------------------- */
+.compare-input-grid {
+  display: grid; grid-template-columns: 1fr 60px 1fr; gap: 12px; align-items: end; margin-bottom: 20px;
+}
+
+/* -- Utilities ------------------------------------------------------------ */
+.text-mono { font-family: 'SF Mono', 'Fira Code', monospace; }
+.text-sm { font-size: 12px; }
+.text-muted { color: var(--slate-500); }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; }
+.gap-row { display: flex; align-items: center; gap: 8px; }
+.pred-group-title {
+  font-size: 13px; font-weight: 600; color: var(--slate-600);
+  margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--slate-100);
+}
+.pred-group-title:first-child { margin-top: 0; }
+.no-results { text-align: center; padding: 40px; color: var(--slate-400); }
+.close-btn {
+  background: none; border: none; font-size: 20px; color: var(--slate-400);
+  cursor: pointer; padding: 2px 6px; line-height: 1;
+}
+.close-btn:hover { color: var(--slate-700); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">MMP-ADME <span>Explorer</span></div>
+  <nav>
+    <button class="active" onclick="switchTab('analyze')">Molecule Analysis</button>
+    <button onclick="switchTab('explore')">Transform Explorer</button>
+    <button onclick="switchTab('compare')">Compare Molecules</button>
+  </nav>
+</header>
+
+<!-- Loading overlay -->
+<div id="loading" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div style="font-weight:600;color:var(--slate-700)">Analyzing molecule...</div>
+    <div style="font-size:12px;color:var(--slate-500);margin-top:4px">
+      Computing features, predictions &amp; MMP search
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================== ANALYZE TAB ==================== -->
+<div id="tab-analyze" class="tab-content active">
+  <div class="analyze-layout">
+
+    <!-- Input panel -->
+    <div class="input-panel">
+      <h3>Draw or enter molecule</h3>
+      <iframe id="ketcher-frame" src="/static/ketcher/standalone/index.html"></iframe>
+      <div class="smiles-input-row">
+        <input type="text" id="smiles-input" placeholder="Enter SMILES..." spellcheck="false"
+               autocomplete="off">
+        <button class="btn-sm" onclick="loadSmilesIntoKetcher()" title="Load SMILES into editor">Load</button>
+      </div>
+      <div class="mol-preview" id="mol-preview"></div>
+      <button class="btn-primary" id="analyze-btn" onclick="analyzeMolecule()">Analyze Molecule</button>
+      <div class="examples">
+        <div class="examples-label">Examples</div>
+        <div class="example-chips">
+          <div class="example-chip" onclick="setSmiles('CC(C)Cc1ccc(C(C)C(=O)O)cc1')">Ibuprofen</div>
+          <div class="example-chip" onclick="setSmiles('O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl')">Diclofenac</div>
+          <div class="example-chip" onclick="setSmiles('Cn1c(=O)c2c(ncn2C)n(C)c1=O')">Caffeine</div>
+          <div class="example-chip" onclick="setSmiles('CC(=O)Oc1ccccc1C(=O)O')">Aspirin</div>
+          <div class="example-chip" onclick="setSmiles('c1ccc2[nH]c(-c3cscn3)nc2c1')">Thiabendazole</div>
+          <div class="example-chip" onclick="setSmiles('Cc1ncc(C=O)c(O)c1O')">Pyridoxal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results panel -->
+    <div class="results-panel">
+      <div id="results-empty" class="results-empty">
+        <h2>Ready to analyze</h2>
+        <p>Draw a molecule or enter a SMILES string to get ADME predictions, matched molecular pair analysis, and structural optimization suggestions.</p>
+        <div style="margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:500px;margin-left:auto;margin-right:auto;text-align:left">
+          <div style="background:var(--green-light);padding:10px 14px;border-radius:var(--radius)">
+            <div style="font-weight:600;font-size:12px;color:var(--green)">12 ADME Endpoints</div>
+            <div style="font-size:11px;color:var(--slate-500)">CYP inhibition, stability</div>
+          </div>
+          <div style="background:var(--blue-light);padding:10px 14px;border-radius:var(--radius)">
+            <div style="font-weight:600;font-size:12px;color:var(--blue)">14 MMP Databases</div>
+            <div style="font-size:11px;color:var(--slate-500)">575K+ molecular pairs</div>
+          </div>
+          <div style="background:var(--amber-light);padding:10px 14px;border-radius:var(--radius)">
+            <div style="font-weight:600;font-size:12px;color:var(--amber)">400K+ Transforms</div>
+            <div style="font-size:11px;color:var(--slate-500)">Cross-endpoint analysis</div>
+          </div>
+        </div>
+      </div>
+      <div id="results-content" style="display:none"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== EXPLORE TAB ==================== -->
+<div id="tab-explore" class="tab-content">
+  <div class="explorer-layout">
+    <div class="explorer-sidebar">
+      <h3 style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--slate-500);margin-bottom:12px">Endpoints</h3>
+      <ul id="endpoint-list" class="endpoint-list"></ul>
+    </div>
+    <div class="explorer-content">
+      <div class="explorer-search-bar">
+        <label style="font-size:12px;color:var(--slate-500);white-space:nowrap">Search fragment:</label>
+        <input type="text" id="frag-search-input" placeholder="SMILES (c1ccncc1), SMARTS ([#7]~[#6]~[#7]), or fragment ([*:1]c1ccccc1)"
+               spellcheck="false" autocomplete="off">
+        <button class="btn-sm" onclick="searchByFragment()">Search</button>
+        <button class="btn-outline" onclick="clearFragSearch()" style="font-size:12px">Clear</button>
+      </div>
+      <div class="explorer-toolbar">
+        <label>Min pairs:</label>
+        <input type="number" id="min-pairs" value="5" min="1" max="100" style="width:70px"
+               onchange="loadTransforms()">
+        <label>Sort by:</label>
+        <select id="sort-by" onchange="loadTransforms()">
+          <option value="num_pairs">Most pairs</option>
+          <option value="abs_delta">Largest effect</option>
+          <option value="mean_delta_desc">Increasing effect</option>
+          <option value="mean_delta_asc">Decreasing effect</option>
+        </select>
+        <label>Show:</label>
+        <select id="top-n" onchange="loadTransforms()">
+          <option value="30">30</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div id="transforms-content">
+        <div class="no-results">Select an endpoint to browse transforms, or search by fragment SMILES above</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== COMPARE TAB ==================== -->
+<div id="tab-compare" class="tab-content">
+  <div class="result-section">
+    <div class="result-section-header">
+      <h2>Compare Two Molecules</h2>
+    </div>
+    <div class="result-section-body">
+      <div class="compare-input-grid">
+        <div>
+          <label class="examples-label">Molecule A</label>
+          <input type="text" id="compare-smi1"
+                 style="width:100%;padding:10px 12px;border:1px solid var(--slate-300);border-radius:var(--radius);font-family:monospace;font-size:13px"
+                 placeholder="Enter SMILES..." spellcheck="false">
+        </div>
+        <div style="text-align:center;font-weight:600;color:var(--slate-400);padding-bottom:10px">vs</div>
+        <div>
+          <label class="examples-label">Molecule B</label>
+          <input type="text" id="compare-smi2"
+                 style="width:100%;padding:10px 12px;border:1px solid var(--slate-300);border-radius:var(--radius);font-family:monospace;font-size:13px"
+                 placeholder="Enter SMILES..." spellcheck="false">
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:20px">
+        <button class="btn-primary" style="width:auto;padding:10px 40px" onclick="compareMolecules()">Compare</button>
+      </div>
+      <div id="compare-results"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ==========================================================================
+   MMP-ADME Explorer - Frontend JavaScript
+   ========================================================================== */
+
+let ketcherInstance = null;
+let currentEndpoint = null;
+let previewTimeout = null;
+let lastAnalysisData = null;  // store for sorting
+let fragSearchMode = false;   // whether explorer is in fragment-search mode
+
+// -- Ketcher setup --------------------------------------------------------
+const ketcherFrame = document.getElementById('ketcher-frame');
+
+ketcherFrame.addEventListener('load', function() {
+  // Ketcher standalone exposes the ketcher instance on the content window
+  // It may take a moment after iframe load for the app to initialize
+  const poll = setInterval(() => {
+    try {
+      const kw = ketcherFrame.contentWindow;
+      if (kw && kw.ketcher) {
+        ketcherInstance = kw.ketcher;
+        clearInterval(poll);
+        // Subscribe to structure changes to sync SMILES input
+        try {
+          ketcherInstance.editor.subscribe('change', async () => {
+            try {
+              const smi = await ketcherInstance.getSmiles();
+              if (smi) {
+                document.getElementById('smiles-input').value = smi;
+                debouncedPreview(smi);
+              }
+            } catch(e) {}
+          });
+        } catch(e) {
+          // Some Ketcher versions use different subscription API
+        }
+      }
+    } catch(e) { clearInterval(poll); }
+  }, 500);
+});
+
+async function loadSmilesIntoKetcher() {
+  const smi = document.getElementById('smiles-input').value.trim();
+  if (!smi || !ketcherInstance) return;
+  try { await ketcherInstance.setMolecule(smi); } catch(e) {}
+  debouncedPreview(smi);
+}
+
+// -- Tab switching --------------------------------------------------------
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('header nav button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'explore' && !currentEndpoint && !fragSearchMode) loadEndpointList();
+}
+
+// -- SMILES input handling ------------------------------------------------
+document.getElementById('smiles-input').addEventListener('input', function(e) {
+  debouncedPreview(e.target.value);
+});
+document.getElementById('smiles-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') analyzeMolecule();
+});
+
+function setSmiles(smi) {
+  document.getElementById('smiles-input').value = smi;
+  if (ketcherInstance) {
+    try { ketcherInstance.setMolecule(smi); } catch(e) {}
+  }
+  debouncedPreview(smi);
+}
+
+function debouncedPreview(smi) {
+  clearTimeout(previewTimeout);
+  previewTimeout = setTimeout(() => fetchPreview(smi), 400);
+}
+
+async function fetchPreview(smi) {
+  if (!smi || smi.length < 2) {
+    document.getElementById('mol-preview').innerHTML = '';
+    return;
+  }
+  try {
+    const resp = await fetch('/api/mol_svg', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({smiles: smi})
+    });
+    const data = await resp.json();
+    if (data.svg) {
+      document.getElementById('mol-preview').innerHTML = data.svg;
+    } else {
+      document.getElementById('mol-preview').innerHTML =
+        '<span style="color:var(--red);font-size:12px">Invalid SMILES</span>';
+    }
+  } catch(e) {}
+}
+
+// -- Main analysis --------------------------------------------------------
+async function analyzeMolecule() {
+  let smi = document.getElementById('smiles-input').value.trim();
+  if (!smi && ketcherInstance) {
+    try { smi = await ketcherInstance.getSmiles(); } catch(e) {}
+  }
+  if (!smi) return;
+
+  // Also update the input box in case we got it from Ketcher
+  document.getElementById('smiles-input').value = smi;
+
+  document.getElementById('loading').classList.add('active');
+  document.getElementById('analyze-btn').disabled = true;
+
+  try {
+    const resp = await fetch('/api/analyze', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({smiles: smi})
+    });
+    const data = await resp.json();
+    if (data.error) {
+      showToast(data.error, 'error');
+      return;
+    }
+    lastAnalysisData = data;
+    renderResults(data);
+  } catch(e) {
+    showToast('Analysis failed: ' + e.message, 'error');
+  } finally {
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('analyze-btn').disabled = false;
+  }
+}
+
+// -- Toast notification (instead of alert) --------------------------------
+function showToast(msg, type) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed;top:70px;right:24px;z-index:300;padding:12px 20px;
+    border-radius:var(--radius);font-size:13px;font-weight:500;
+    box-shadow:var(--shadow-lg);animation:slideIn .3s;max-width:400px;
+    ${type === 'error'
+      ? 'background:var(--red-light);color:var(--red);border:1px solid var(--red)'
+      : 'background:var(--green-light);color:var(--green);border:1px solid var(--green)'}
+  `;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+}
+
+// -- Render results -------------------------------------------------------
+function renderResults(data) {
+  document.getElementById('results-empty').style.display = 'none';
+  const container = document.getElementById('results-content');
+  container.style.display = 'block';
+
+  let html = '';
+
+  // -- Overview section
+  html += `<div class="result-section">
+    <div class="result-section-header" onclick="toggleSection(this)">
+      <h2><span class="section-chevron">&#9662;</span> Molecule Overview</h2>
+      <span class="text-mono text-sm text-muted">${data.canonical}</span>
+    </div>
+    <div class="result-section-body">
+      <div class="overview-grid">
+        <div class="mol-display">${data.svg || ''}</div>
+        <div>
+          <div class="props-grid">
+            ${Object.entries(data.properties || {}).map(([k,v]) =>
+              `<div class="prop-card"><div class="value">${v}</div><div class="label">${k}</div></div>`
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  // -- ADME Predictions section
+  const preds = data.predictions || {};
+  const classificationPreds = Object.entries(preds).filter(([,p]) => p.type === 'classification');
+  const regressionPreds = Object.entries(preds).filter(([,p]) => p.type === 'regression');
+
+  html += `<div class="result-section">
+    <div class="result-section-header" onclick="toggleSection(this)">
+      <h2><span class="section-chevron">&#9662;</span> ADME Predictions</h2>
+      <span class="badge">${Object.keys(preds).length} endpoints</span>
+    </div>
+    <div class="result-section-body">`;
+
+  if (classificationPreds.length) {
+    html += `<div class="pred-group-title">CYP Inhibition &amp; Stability (Classification)</div>
+      <div class="pred-grid">`;
+    for (const [ep, p] of classificationPreds) {
+      const prob = p.probability;
+      let risk = 'low-risk';
+      if (p.good_direction === 'low') {
+        if (prob > 0.6) risk = 'high-risk';
+        else if (prob > 0.35) risk = 'medium-risk';
+      } else {
+        if (prob < 0.35) risk = 'high-risk';
+        else if (prob < 0.6) risk = 'medium-risk';
+      }
+      html += `<div class="pred-card ${risk}">
+        <div class="pred-label">${p.label}</div>
+        <div class="pred-value">${(prob*100).toFixed(0)}%</div>
+        <div class="pred-desc">${p.description}</div>
+        <div class="pred-model">${p.model_metric}</div>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+
+  if (regressionPreds.length) {
+    html += `<div class="pred-group-title">Quantitative ADME (Regression)</div>
+      <div class="pred-grid">`;
+    for (const [ep, p] of regressionPreds) {
+      const val = p.value;
+      let risk = 'medium-risk';
+      if (p.good_direction === 'low' && val < 5) risk = 'low-risk';
+      if (p.good_direction === 'low' && val > 6.5) risk = 'high-risk';
+      html += `<div class="pred-card ${risk}">
+        <div class="pred-label">${p.label}</div>
+        <div class="pred-value">${val.toFixed(2)}</div>
+        <div class="pred-desc">${p.description}</div>
+        <div class="pred-model">${p.model_metric}</div>
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div></div>`;
+
+  // -- Design Ideas section (with sorting toolbar)
+  const ideas = data.design_ideas || [];
+  html += `<div class="result-section" id="design-ideas-section">
+    <div class="result-section-header" onclick="toggleSection(this)">
+      <h2><span class="section-chevron">&#9662;</span> Design Ideas</h2>
+      <span class="badge">${data.num_design_ideas || 0} transforms</span>
+    </div>
+    <div class="result-section-body">`;
+
+  if (ideas.length === 0) {
+    html += `<div class="no-results">No matching transforms found in the MMP database for this molecule's fragments.</div>`;
+  } else {
+    // Collect all unique endpoints from ideas
+    const allIdeaEndpoints = new Set();
+    ideas.forEach(idea => idea.endpoints.forEach(e => allIdeaEndpoints.add(e.label)));
+    const epOptions = [...allIdeaEndpoints].sort().map(e =>
+      `<option value="${e}">${e}</option>`).join('');
+
+    html += `<div class="ideas-toolbar">
+      <label>Sort by:</label>
+      <select id="ideas-sort" onchange="sortDesignIdeas()">
+        <option value="confidence">Confidence</option>
+        <option value="beneficial">Most beneficial</option>
+        <option value="total_pairs">Most pairs</option>
+        <option value="effect_desc">Effect (high to low)</option>
+        <option value="effect_asc">Effect (low to high)</option>
+      </select>
+      <label style="margin-left:12px">Filter endpoint:</label>
+      <select id="ideas-endpoint-filter" onchange="sortDesignIdeas()">
+        <option value="">All endpoints</option>
+        ${epOptions}
+      </select>
+      <label style="margin-left:12px">Show:</label>
+      <select id="ideas-count" onchange="sortDesignIdeas()">
+        <option value="30" selected>30</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+      </select>
+    </div>`;
+    html += `<p class="text-sm text-muted mb-2">Ranked structural modifications based on MMP evidence across ADME endpoints. Click for details. Green = beneficial, red = concerning.</p>`;
+    html += `<div id="ideas-list">`;
+    html += renderDesignIdeas(ideas);
+    html += `</div>`;
+  }
+  html += `</div></div>`;
+
+  // -- Fragmentation section (clickable fragments)
+  const frags = data.fragments || [];
+  html += `<div class="result-section" id="fragmentation-section">
+    <div class="result-section-header" onclick="toggleSection(this)">
+      <h2><span class="section-chevron">&#9662;</span> R-Group Fragmentation</h2>
+      <span class="badge">${data.num_fragments || 0} cuts</span>
+    </div>
+    <div class="result-section-body">
+      <p class="text-sm text-muted mb-2">Click any fragment to see all matching transforms from the MMP database.</p>
+      <div class="frag-grid" id="frag-grid">
+        ${frags.map((f, i) => `<div class="frag-item" onclick="toggleFragDetail('${esc(f.canonical)}', this, ${i})" id="frag-${i}">
+          ${f.svg || ''}
+          <div class="frag-info text-mono">${truncate(f.canonical, 20)}</div>
+          <div class="frag-count">${f.num_transforms} transforms</div>
+          <div class="frag-click-hint">click to explore</div>
+        </div>`).join('')}
+      </div>
+      <div id="frag-detail-container"></div>
+    </div>
+  </div>`;
+
+  // -- MMP Pairs section (with sort controls)
+  const mmpPairs = data.mmp_pairs || {};
+  const mmpEndpoints = Object.keys(mmpPairs);
+  const totalMmpPairs = mmpEndpoints.reduce((sum, ep) => sum + (mmpPairs[ep].num_pairs || 0), 0);
+
+  html += `<div class="result-section collapsed" id="mmp-pairs-section">
+    <div class="result-section-header" onclick="toggleSection(this)">
+      <h2><span class="section-chevron">&#9662;</span> Known MMP Pairs</h2>
+      <span class="badge">${totalMmpPairs} pairs across ${mmpEndpoints.length} endpoints</span>
+    </div>
+    <div class="result-section-body">`;
+
+  if (mmpEndpoints.length === 0) {
+    html += `<div class="no-results">This exact molecule was not found in any MMP database. Try a molecule from the training datasets.</div>`;
+  } else {
+    for (const ep of mmpEndpoints) {
+      const info = mmpPairs[ep];
+      html += renderMmpEndpoint(ep, info);
+    }
+  }
+  html += `</div></div>`;
+
+  container.innerHTML = html;
+}
+
+function renderDesignIdeas(ideas, maxShow, highlightEp) {
+  maxShow = maxShow || 30;
+  let html = '';
+  for (const idea of ideas.slice(0, maxShow)) {
+    // If filtering by endpoint, show that endpoint's delta prominently
+    let epDeltaHtml = '';
+    if (highlightEp) {
+      const ep = idea.endpoints.find(e => e.label === highlightEp);
+      if (ep) {
+        const sign = ep.mean_delta > 0 ? '+' : '';
+        const color = ep.effect === 'beneficial' ? 'var(--green)' : ep.effect === 'detrimental' ? 'var(--red)' : 'var(--slate-500)';
+        epDeltaHtml = `<div style="font-size:16px;font-weight:700;color:${color}">${sign}${ep.mean_delta.toFixed(3)}</div>
+          <div class="text-sm text-muted">${ep.num_pairs} pairs</div>`;
+      }
+    }
+
+    // Product molecule row
+    const productHtml = idea.product_svg
+      ? `<div style="display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--slate-100)">
+           <div style="font-size:11px;font-weight:600;color:var(--slate-400);white-space:nowrap">Result:</div>
+           <div style="text-align:center">${idea.product_svg}</div>
+           <div class="text-mono text-sm text-muted" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                title="${idea.product_smiles || ''}">${idea.product_smiles || ''}</div>
+         </div>`
+      : '';
+
+    html += `<div class="idea-card">
+      <div class="idea-header">
+        <div class="idea-frag">
+          ${idea.from_svg || `<div class="frag-label">${truncate(idea.from_frag, 30)}</div>`}
+        </div>
+        <div class="idea-arrow">&#8594;</div>
+        <div class="idea-frag">
+          ${idea.to_svg || `<div class="frag-label">${truncate(idea.to_frag, 30)}</div>`}
+        </div>
+        <div style="flex:1"></div>
+        <div style="text-align:right">
+          ${epDeltaHtml || `<div style="font-size:13px;font-weight:600;color:var(--slate-700)">
+            ${idea.beneficial_count}&#10003; ${idea.detrimental_count}&#10007;
+          </div>
+          <div class="text-sm text-muted">${idea.total_pairs} pairs</div>`}
+        </div>
+      </div>
+      <div class="idea-effects">
+        ${idea.endpoints.map(e => {
+          const cls = e.effect;
+          const sign = e.mean_delta > 0 ? '+' : '';
+          const highlight = (highlightEp && e.label === highlightEp) ? 'font-weight:700;border:2px solid currentColor;' : '';
+          return `<span class="effect-tag ${cls}" style="${highlight}" title="${e.label}: ${sign}${e.mean_delta.toFixed(3)} (${e.num_pairs} pairs)">
+            ${e.label} ${sign}${e.mean_delta.toFixed(2)}
+          </span>`;
+        }).join('')}
+      </div>
+      ${productHtml}
+    </div>`;
+  }
+  if (ideas.length > maxShow) {
+    html += `<div class="text-sm text-muted" style="text-align:center;padding:12px">
+      Showing ${maxShow} of ${ideas.length} transforms. Increase "Show" count to see more.
+    </div>`;
+  }
+  return html;
+}
+
+function sortDesignIdeas() {
+  if (!lastAnalysisData) return;
+  const sortBy = document.getElementById('ideas-sort').value;
+  const epFilter = document.getElementById('ideas-endpoint-filter').value;
+  const maxShow = parseInt(document.getElementById('ideas-count').value) || 30;
+  let ideas = [...(lastAnalysisData.design_ideas || [])];
+
+  // Filter by endpoint if selected
+  if (epFilter) {
+    ideas = ideas.filter(idea => idea.endpoints.some(e => e.label === epFilter));
+  }
+
+  // Helper to get the filtered endpoint's info for an idea
+  function getEp(idea) {
+    if (!epFilter) return null;
+    return idea.endpoints.find(e => e.label === epFilter) || null;
+  }
+
+  function getEpDelta(idea) {
+    const ep = getEp(idea);
+    if (ep) return ep.mean_delta;
+    return idea.endpoints.reduce((s, e) => s + e.mean_delta, 0) / idea.endpoints.length;
+  }
+
+  function getEpPairs(idea) {
+    const ep = getEp(idea);
+    if (ep) return ep.num_pairs;
+    return idea.total_pairs;
+  }
+
+  // Benefit score: beneficial effect gets positive score (by magnitude),
+  // neutral = 0, detrimental gets negative score
+  function benefitScore(idea) {
+    if (epFilter) {
+      const ep = getEp(idea);
+      if (!ep) return -Infinity;
+      if (ep.effect === 'beneficial') return Math.abs(ep.mean_delta);
+      if (ep.effect === 'neutral') return 0;
+      return -Math.abs(ep.mean_delta);  // detrimental
+    }
+    return (idea.beneficial_count - idea.detrimental_count);
+  }
+
+  switch (sortBy) {
+    case 'confidence':
+      ideas.sort((a, b) => b.total_confidence - a.total_confidence);
+      break;
+    case 'beneficial':
+      ideas.sort((a, b) => benefitScore(b) - benefitScore(a));
+      break;
+    case 'total_pairs':
+      ideas.sort((a, b) => getEpPairs(b) - getEpPairs(a));
+      break;
+    case 'effect_desc':
+      ideas.sort((a, b) => getEpDelta(b) - getEpDelta(a));
+      break;
+    case 'effect_asc':
+      ideas.sort((a, b) => getEpDelta(a) - getEpDelta(b));
+      break;
+  }
+
+  // Update count display
+  const badge = document.querySelector('#design-ideas-section .badge');
+  if (badge) badge.textContent = `${ideas.length} transforms` + (epFilter ? ` (${epFilter})` : '');
+
+  document.getElementById('ideas-list').innerHTML = renderDesignIdeas(ideas, maxShow, epFilter);
+}
+
+// -- MMP Pairs rendering with sort ----------------------------------------
+function renderMmpEndpoint(ep, info) {
+  let html = `<div class="mmp-endpoint" id="mmp-ep-${ep}">
+    <div class="mmp-endpoint-header">
+      <span>${info.label} (${info.num_pairs} pairs)</span>
+      <div class="gap-row">
+        <select onchange="sortMmpTable('${ep}', this.value)" style="padding:3px 8px;font-size:11px;border:1px solid var(--slate-300);border-radius:4px">
+          <option value="default">Default order</option>
+          <option value="delta_asc">Delta ascending</option>
+          <option value="delta_desc">Delta descending</option>
+          <option value="abs_delta">Largest |delta|</option>
+        </select>
+      </div>
+    </div>
+    <table class="mmp-table">
+      <thead><tr>
+        <th>Partner</th><th>From</th><th>To</th>
+        <th onclick="sortMmpTableByCol('${ep}', 'delta')" style="cursor:pointer">Delta <span class="sort-arrow">&#8597;</span></th>
+      </tr></thead>
+      <tbody id="mmp-tbody-${ep}">`;
+  html += renderMmpRows(info.pairs);
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+function renderMmpRows(pairs) {
+  let html = '';
+  for (const pair of pairs.slice(0, 20)) {
+    const deltaClass = pair.delta > 0 ? 'delta-pos' : pair.delta < 0 ? 'delta-neg' : '';
+    html += `<tr>
+      <td class="smiles" title="${pair.smiles_2}">${truncate(pair.smiles_2, 40)}</td>
+      <td class="text-mono text-sm">${truncate(pair.variable_1 || '', 20)}</td>
+      <td class="text-mono text-sm">${truncate(pair.variable_2 || '', 20)}</td>
+      <td class="${deltaClass}">${pair.delta != null ? (pair.delta > 0 ? '+' : '') + pair.delta.toFixed(3) : '-'}</td>
+    </tr>`;
+  }
+  return html;
+}
+
+function sortMmpTable(ep, sortMode) {
+  if (!lastAnalysisData) return;
+  const info = lastAnalysisData.mmp_pairs[ep];
+  if (!info) return;
+  const pairs = [...info.pairs];
+
+  switch (sortMode) {
+    case 'delta_asc': pairs.sort((a, b) => (a.delta || 0) - (b.delta || 0)); break;
+    case 'delta_desc': pairs.sort((a, b) => (b.delta || 0) - (a.delta || 0)); break;
+    case 'abs_delta': pairs.sort((a, b) => Math.abs(b.delta || 0) - Math.abs(a.delta || 0)); break;
+  }
+
+  const tbody = document.getElementById(`mmp-tbody-${ep}`);
+  if (tbody) tbody.innerHTML = renderMmpRows(pairs);
+}
+
+// -- Section toggle -------------------------------------------------------
+function toggleSection(headerEl) {
+  headerEl.parentElement.classList.toggle('collapsed');
+}
+
+// -- Fragment detail panel (clickable fragments) --------------------------
+let activeFragIdx = -1;
+
+async function toggleFragDetail(fragment, el, idx) {
+  const container = document.getElementById('frag-detail-container');
+
+  // Toggle off if clicking same fragment
+  if (activeFragIdx === idx) {
+    container.innerHTML = '';
+    activeFragIdx = -1;
+    el.classList.remove('active');
+    return;
+  }
+
+  // Deselect previous
+  document.querySelectorAll('.frag-item.active').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  activeFragIdx = idx;
+
+  // Show loading
+  container.innerHTML = `<div class="frag-detail-panel">
+    <div class="frag-detail-body"><div class="no-results"><div class="spinner"></div>Loading transforms...</div></div>
+  </div>`;
+
+  try {
+    const resp = await fetch('/api/fragment_transforms', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ fragment: fragment, min_pairs: 2, sort: 'confidence', direction: 'desc' })
+    });
+    const data = await resp.json();
+    renderFragDetail(data, container);
+  } catch(e) {
+    container.innerHTML = `<div class="frag-detail-panel"><div class="frag-detail-body">
+      <div class="no-results">Failed to load transforms</div></div></div>`;
+  }
+}
+
+function renderFragDetail(data, container) {
+  let html = `<div class="frag-detail-panel">
+    <div class="frag-detail-header">
+      <h3>${data.from_svg || ''} Transforms for this fragment <span class="badge">${data.total}</span></h3>
+      <button class="close-btn" onclick="closeFragDetail()">&times;</button>
+    </div>
+    <div class="frag-detail-body">`;
+
+  if (data.transforms.length === 0) {
+    html += `<div class="no-results">No transforms found for this fragment</div>`;
+  } else {
+    html += `<div class="frag-detail-toolbar">
+      <label>Sort:</label>
+      <select onchange="resortFragDetail('${esc(data.fragment)}', this.value)">
+        <option value="confidence">Confidence</option>
+        <option value="abs_delta">Largest effect</option>
+        <option value="num_pairs">Most pairs</option>
+        <option value="mean_delta_desc">Effect (high to low)</option>
+        <option value="mean_delta_asc">Effect (low to high)</option>
+      </select>
+    </div>`;
+    html += renderFragTransformTable(data.transforms);
+  }
+
+  html += `</div></div>`;
+  container.innerHTML = html;
+}
+
+function renderFragTransformTable(transforms) {
+  let html = `<table class="transform-table">
+    <thead><tr>
+      <th>To Fragment</th>
+      <th>Endpoint</th>
+      <th>Pairs</th>
+      <th>Mean &#916;</th>
+      <th>Effect</th>
+    </tr></thead><tbody>`;
+
+  for (const t of transforms.slice(0, 100)) {
+    const effectCls = t.effect === 'beneficial' ? 'color:var(--green);font-weight:600'
+      : t.effect === 'detrimental' ? 'color:var(--red);font-weight:600' : 'color:var(--slate-400)';
+    const effectLabel = t.effect === 'beneficial' ? 'Beneficial'
+      : t.effect === 'detrimental' ? 'Detrimental' : 'Neutral';
+
+    html += `<tr>
+      <td><div class="transform-cell">
+        ${t.to_svg || `<span class="text-mono text-sm">${truncate(t.to_frag, 25)}</span>`}
+      </div></td>
+      <td style="font-size:12px">${t.endpoint_label}</td>
+      <td style="font-weight:600">${t.num_pairs}</td>
+      <td style="font-weight:600;${t.mean_delta > 0 ? 'color:var(--red)' : t.mean_delta < -0.01 ? 'color:var(--green)' : ''}">${t.mean_delta > 0 ? '+' : ''}${t.mean_delta.toFixed(3)}</td>
+      <td style="${effectCls}">${effectLabel}</td>
+    </tr>`;
+  }
+  html += `</tbody></table>`;
+  return html;
+}
+
+function closeFragDetail() {
+  document.getElementById('frag-detail-container').innerHTML = '';
+  document.querySelectorAll('.frag-item.active').forEach(f => f.classList.remove('active'));
+  activeFragIdx = -1;
+}
+
+async function resortFragDetail(fragment, sortMode) {
+  let sort = 'confidence', direction = 'desc';
+  if (sortMode === 'abs_delta') { sort = 'abs_delta'; }
+  else if (sortMode === 'num_pairs') { sort = 'num_pairs'; }
+  else if (sortMode === 'mean_delta_desc') { sort = 'mean_delta'; direction = 'desc'; }
+  else if (sortMode === 'mean_delta_asc') { sort = 'mean_delta'; direction = 'asc'; }
+
+  const container = document.getElementById('frag-detail-container');
+  try {
+    const resp = await fetch('/api/fragment_transforms', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ fragment, min_pairs: 2, sort, direction })
+    });
+    const data = await resp.json();
+    renderFragDetail(data, container);
+  } catch(e) {}
+}
+
+// -- Explorer tab ---------------------------------------------------------
+async function loadEndpointList() {
+  try {
+    const resp = await fetch('/api/endpoints');
+    const endpoints = await resp.json();
+    const list = document.getElementById('endpoint-list');
+    list.innerHTML = endpoints.map(ep =>
+      `<li onclick="selectEndpoint('${ep.endpoint}', this)">
+        <span>${ep.label}</span>
+        <span class="ep-count">${ep.num_transforms.toLocaleString()}</span>
+      </li>`
+    ).join('');
+  } catch(e) {}
+}
+
+function selectEndpoint(ep, el) {
+  fragSearchMode = false;
+  document.querySelectorAll('#endpoint-list li').forEach(li => li.classList.remove('active'));
+  if (el) el.classList.add('active');
+  currentEndpoint = ep;
+  loadTransforms();
+}
+
+async function loadTransforms() {
+  // If we're in fragment search mode, re-run the search with current toolbar settings
+  if (fragSearchMode) {
+    searchByFragment();
+    return;
+  }
+  if (!currentEndpoint) return;
+  const minPairs = document.getElementById('min-pairs').value;
+  const sortVal = document.getElementById('sort-by').value;
+  const topN = document.getElementById('top-n').value;
+
+  // Map sort dropdown to API params
+  let sortBy = sortVal, sortDir = 'desc';
+  if (sortVal === 'mean_delta_desc') { sortBy = 'abs_delta'; sortDir = 'desc'; }
+  else if (sortVal === 'mean_delta_asc') { sortBy = 'abs_delta'; sortDir = 'asc'; }
+
+  const container = document.getElementById('transforms-content');
+  container.innerHTML = '<div class="no-results"><div class="spinner"></div>Loading...</div>';
+
+  try {
+    const resp = await fetch(
+      `/api/transforms/${currentEndpoint}?min_pairs=${minPairs}&sort=${sortBy}&top_n=${topN}`
+    );
+    const data = await resp.json();
+    renderTransforms(data);
+  } catch(e) {
+    container.innerHTML = '<div class="no-results">Failed to load transforms</div>';
+  }
+}
+
+function renderTransforms(data) {
+  const container = document.getElementById('transforms-content');
+  if (!data.transforms || data.transforms.length === 0) {
+    container.innerHTML = '<div class="no-results">No transforms found matching criteria</div>';
+    return;
+  }
+
+  const dir = data.beneficial_dir;
+  let html = `<table class="transform-table">
+    <thead><tr>
+      <th>From</th><th></th><th>To</th>
+      <th>Pairs</th><th>Mean &#916;</th><th>Std</th>
+    </tr></thead><tbody>`;
+
+  for (const t of data.transforms) {
+    const deltaColor = (dir === 'negative' && t.mean_delta < -0.01) || (dir === 'positive' && t.mean_delta > 0.01)
+      ? 'color:var(--green)' : (Math.abs(t.mean_delta) < 0.01 ? '' : 'color:var(--red)');
+
+    html += `<tr>
+      <td><div class="transform-cell">
+        ${t.from_svg ? t.from_svg : `<span class="text-mono text-sm">${truncate(t.from_frag, 25)}</span>`}
+      </div></td>
+      <td class="transform-cell"><span class="arrow">&#8594;</span></td>
+      <td><div class="transform-cell">
+        ${t.to_svg ? t.to_svg : `<span class="text-mono text-sm">${truncate(t.to_frag, 25)}</span>`}
+      </div></td>
+      <td style="font-weight:600">${t.num_pairs}</td>
+      <td style="font-weight:600;${deltaColor}">${t.mean_delta > 0 ? '+' : ''}${t.mean_delta.toFixed(3)}</td>
+      <td class="text-muted">${t.std_delta.toFixed(3)}</td>
+    </tr>`;
+  }
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+// -- Fragment search in Explorer ------------------------------------------
+async function searchByFragment() {
+  const frag = document.getElementById('frag-search-input').value.trim();
+  if (!frag) return;
+
+  fragSearchMode = true;
+  // Deselect endpoint
+  document.querySelectorAll('#endpoint-list li').forEach(li => li.classList.remove('active'));
+  currentEndpoint = null;
+
+  const minPairs = document.getElementById('min-pairs').value;
+  const sortVal = document.getElementById('sort-by').value;
+  const topN = document.getElementById('top-n').value;
+
+  let sort = 'num_pairs', direction = 'desc';
+  if (sortVal === 'abs_delta') { sort = 'abs_delta'; }
+  else if (sortVal === 'mean_delta_desc') { sort = 'mean_delta'; direction = 'desc'; }
+  else if (sortVal === 'mean_delta_asc') { sort = 'mean_delta'; direction = 'asc'; }
+
+  const container = document.getElementById('transforms-content');
+  container.innerHTML = '<div class="no-results"><div class="spinner"></div>Searching...</div>';
+
+  try {
+    const resp = await fetch('/api/search_transforms_by_fragment', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ fragment: frag, min_pairs: parseInt(minPairs), sort, direction })
+    });
+    const data = await resp.json();
+    if (data.error) {
+      container.innerHTML = `<div class="no-results" style="color:var(--red)">${data.error}</div>`;
+      return;
+    }
+    renderFragSearchResults(data);
+  } catch(e) {
+    container.innerHTML = '<div class="no-results">Search failed</div>';
+  }
+}
+
+document.getElementById('frag-search-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') searchByFragment();
+});
+
+function renderFragSearchResults(data) {
+  const container = document.getElementById('transforms-content');
+  if (!data.transforms || data.transforms.length === 0) {
+    const matchType = data.is_smarts ? 'SMARTS pattern' : 'fragment';
+    container.innerHTML = `<div class="no-results">
+      No transforms found matching ${matchType}: <span class="text-mono">${data.query}</span>
+      <div style="margin-top:8px">${data.query_svg || ''}</div>
+      ${data.is_smarts && data.num_variants === 0 ? '<div style="margin-top:4px;font-size:12px;color:var(--slate-500)">No fragments in the database matched this pattern</div>' : ''}
+    </div>`;
+    return;
+  }
+
+  const isSMARTS = data.is_smarts;
+  let variantNote = '';
+  if (isSMARTS) {
+    variantNote = `<span style="font-size:11px;color:var(--slate-500);margin-left:8px">(SMARTS matched ${data.num_variants} fragments)</span>`;
+  } else if (data.num_variants > 1) {
+    variantNote = `<span style="font-size:11px;color:var(--slate-500);margin-left:8px">(${data.num_variants} attachment positions matched)</span>`;
+  }
+  const queryLabel = isSMARTS ? 'SMARTS pattern' : 'fragment';
+  let html = `<div style="padding:12px 16px;background:var(--purple-light);border-bottom:1px solid var(--slate-200);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="font-size:13px;font-weight:600;color:var(--purple)">
+      Found ${data.total} transforms matching ${queryLabel}:
+    </div>
+    ${data.query_svg || `<span class="text-mono" style="font-size:13px;background:var(--slate-100);padding:2px 8px;border-radius:4px">${data.query}</span>`}
+    ${variantNote}
+  </div>`;
+
+  html += `<table class="transform-table">
+    <thead><tr>
+      <th>From</th><th></th><th>To</th>
+      <th>Endpoint</th><th>Pairs</th><th>Mean &#916;</th>
+    </tr></thead><tbody>`;
+
+  for (const t of data.transforms.slice(0, 100)) {
+    const fromHighlight = t.match_side === 'from' ? 'background:var(--purple-light);border-radius:6px;padding:4px;' : '';
+    const toHighlight = t.match_side === 'to' ? 'background:var(--purple-light);border-radius:6px;padding:4px;' : '';
+    html += `<tr>
+      <td><div class="transform-cell" style="${fromHighlight}">
+        ${t.from_svg || `<span class="text-mono text-sm">${truncate(t.from_frag, 25)}</span>`}
+      </div></td>
+      <td class="transform-cell"><span class="arrow">&#8594;</span></td>
+      <td><div class="transform-cell" style="${toHighlight}">
+        ${t.to_svg || `<span class="text-mono text-sm">${truncate(t.to_frag, 25)}</span>`}
+      </div></td>
+      <td style="font-size:12px">${t.endpoint_label}</td>
+      <td style="font-weight:600">${t.num_pairs}</td>
+      <td style="font-weight:600;${t.mean_delta > 0 ? 'color:var(--red)' : t.mean_delta < -0.01 ? 'color:var(--green)' : ''}">${t.mean_delta > 0 ? '+' : ''}${t.mean_delta.toFixed(3)}</td>
+    </tr>`;
+  }
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+function clearFragSearch() {
+  document.getElementById('frag-search-input').value = '';
+  fragSearchMode = false;
+  const container = document.getElementById('transforms-content');
+  container.innerHTML = '<div class="no-results">Select an endpoint to browse transforms, or search by fragment SMILES above</div>';
+}
+
+// -- Compare molecules ----------------------------------------------------
+async function compareMolecules() {
+  const smi1 = document.getElementById('compare-smi1').value.trim();
+  const smi2 = document.getElementById('compare-smi2').value.trim();
+  if (!smi1 || !smi2) { showToast('Enter SMILES for both molecules', 'error'); return; }
+
+  document.getElementById('loading').classList.add('active');
+  try {
+    const resp = await fetch('/api/compare', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({smiles1: smi1, smiles2: smi2})
+    });
+    const data = await resp.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+    renderComparison(data);
+  } catch(e) { showToast('Comparison failed: ' + e.message, 'error'); }
+  finally { document.getElementById('loading').classList.remove('active'); }
+}
+
+function renderComparison(data) {
+  const m1 = data.mol1, m2 = data.mol2;
+  const container = document.getElementById('compare-results');
+
+  let html = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+    <div style="text-align:center">${m1.svg || ''}<div class="text-mono text-sm mt-2">${m1.canonical}</div></div>
+    <div style="text-align:center">${m2.svg || ''}<div class="text-mono text-sm mt-2">${m2.canonical}</div></div>
+  </div>`;
+
+  html += `<h3 style="font-size:14px;font-weight:600;margin-bottom:8px">Properties</h3>
+    <table class="mmp-table" style="margin-bottom:24px"><thead><tr>
+      <th>Property</th><th>Molecule A</th><th>Molecule B</th><th>Difference</th>
+    </tr></thead><tbody>`;
+  for (const [key, val1] of Object.entries(m1.properties || {})) {
+    const val2 = (m2.properties || {})[key];
+    const diff = typeof val1 === 'number' && typeof val2 === 'number' ? (val2 - val1).toFixed(2) : '-';
+    html += `<tr><td style="font-weight:500">${key}</td><td>${val1}</td><td>${val2}</td>
+      <td style="color:${parseFloat(diff) > 0 ? 'var(--blue)' : parseFloat(diff) < 0 ? 'var(--amber)' : ''}">${diff !== '-' && parseFloat(diff) > 0 ? '+' : ''}${diff}</td></tr>`;
+  }
+  html += `</tbody></table>`;
+
+  html += `<h3 style="font-size:14px;font-weight:600;margin-bottom:8px">ADME Predictions</h3>
+    <table class="mmp-table"><thead><tr>
+      <th>Endpoint</th><th>Molecule A</th><th>Molecule B</th><th>Better</th>
+    </tr></thead><tbody>`;
+  const allEps = new Set([...Object.keys(m1.predictions || {}), ...Object.keys(m2.predictions || {})]);
+  for (const ep of allEps) {
+    const p1 = (m1.predictions || {})[ep];
+    const p2 = (m2.predictions || {})[ep];
+    if (!p1 || !p2) continue;
+
+    let v1, v2, label;
+    if (p1.type === 'classification') {
+      v1 = (p1.probability * 100).toFixed(0) + '%';
+      v2 = (p2.probability * 100).toFixed(0) + '%';
+      label = p1.label;
+    } else {
+      v1 = p1.value.toFixed(2);
+      v2 = p2.value.toFixed(2);
+      label = p1.label;
+    }
+
+    let better = '-';
+    const n1 = p1.type === 'classification' ? p1.probability : p1.value;
+    const n2 = p2.type === 'classification' ? p2.probability : p2.value;
+    const goodDir = p1.good_direction;
+    if (Math.abs(n1 - n2) > 0.01) {
+      if (goodDir === 'low') better = n1 < n2 ? '<span style="color:var(--green)">A</span>' : '<span style="color:var(--green)">B</span>';
+      else better = n1 > n2 ? '<span style="color:var(--green)">A</span>' : '<span style="color:var(--green)">B</span>';
+    }
+    html += `<tr><td style="font-weight:500">${label}</td><td>${v1}</td><td>${v2}</td><td>${better}</td></tr>`;
+  }
+  html += `</tbody></table>`;
+
+  container.innerHTML = html;
+}
+
+// -- Utilities ------------------------------------------------------------
+function truncate(s, n) {
+  if (!s) return '';
+  return s.length > n ? s.slice(0, n) + '...' : s;
+}
+
+function esc(s) {
+  return s.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1714 @@
+{
+  "cyp3a4_binary": {
+    "task_type": "classification",
+    "n_molecules": 12254,
+    "class_balance": {
+      "0": 7150,
+      "1": 5104
+    },
+    "best_model": "LightGBM",
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.9171,
+          "mcc": 0.6618,
+          "f1": 0.0,
+          "accuracy": 0.0
+        }
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.9174,
+          "mcc": 0.6629,
+          "f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    ]
+  },
+  "cyp3a4_pic50": {
+    "task_type": "regression",
+    "n_molecules": 860,
+    "value_stats": {
+      "mean": 5.18,
+      "std": 0.72,
+      "min": 3.12,
+      "max": 10.3
+    },
+    "best_model": "XGBoost",
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.575,
+          "rmse": 0.4699,
+          "mae": 0.0
+        }
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.5649,
+          "rmse": 0.4754,
+          "mae": 0.0
+        }
+      }
+    ]
+  },
+  "cyp1a2_binary": {
+    "task_type": "classification",
+    "n_molecules": 12534,
+    "class_balance": {
+      "0": 6709,
+      "1": 5825
+    },
+    "best_model": "LightGBM",
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.942,
+          "mcc": 0.7297,
+          "f1": 0.0,
+          "accuracy": 0.0
+        }
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.9421,
+          "mcc": 0.7366,
+          "f1": 0.0,
+          "accuracy": 0.0
+        }
+      }
+    ]
+  },
+  "cyp2c9_binary": {
+    "task_type": "classification",
+    "n_molecules": 12041,
+    "class_balance": {
+      "0": 7998,
+      "1": 4043
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.9082340922851291,
+          "accuracy": 0.8428701935055228,
+          "balanced_accuracy": 0.8172631520482149,
+          "precision": 0.7810295270446825,
+          "recall": 0.7393024981449419,
+          "f1": 0.7595933926302414,
+          "mcc": 0.6435549284336466
+        },
+        "best_params": {
+          "n_estimators": 753,
+          "max_depth": 9,
+          "learning_rate": 0.03932801290280961,
+          "subsample": 0.8843446316914237,
+          "colsample_bytree": 0.519439038760765,
+          "min_child_weight": 3,
+          "gamma": 0.4291512049525346,
+          "reg_alpha": 0.04018394031463879,
+          "reg_lambda": 9.341044872252968e-08,
+          "scale_pos_weight": 0.9429568283166361,
+          "random_state": 42,
+          "eval_metric": "logloss"
+        },
+        "top_features": [
+          [
+            "MACCS_125",
+            0.03580513969063759
+          ],
+          [
+            "AromaticRings",
+            0.007373705040663481
+          ],
+          [
+            "Morgan_286",
+            0.005821797531098127
+          ],
+          [
+            "Morgan_1162",
+            0.005120421294122934
+          ],
+          [
+            "Morgan_490",
+            0.005040314979851246
+          ],
+          [
+            "Morgan_1843",
+            0.004444840829819441
+          ],
+          [
+            "MACCS_45",
+            0.004331694915890694
+          ],
+          [
+            "Morgan_714",
+            0.004011060111224651
+          ],
+          [
+            "Morgan_587",
+            0.003938378766179085
+          ],
+          [
+            "MACCS_25",
+            0.0038783056661486626
+          ],
+          [
+            "Morgan_860",
+            0.0037426201160997152
+          ],
+          [
+            "Morgan_1084",
+            0.0037211517337709665
+          ],
+          [
+            "MACCS_81",
+            0.003701910376548767
+          ],
+          [
+            "Morgan_127",
+            0.0033737458288669586
+          ],
+          [
+            "Morgan_1755",
+            0.00326751871034503
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.9081930233980706,
+          "accuracy": 0.8435345901503197,
+          "balanced_accuracy": 0.8200260088519533,
+          "precision": 0.777292576419214,
+          "recall": 0.7484541182290378,
+          "f1": 0.7626008064516129,
+          "mcc": 0.6462344849747373
+        },
+        "best_params": {
+          "n_estimators": 997,
+          "max_depth": 12,
+          "learning_rate": 0.028836040554171525,
+          "subsample": 0.9887151842098558,
+          "colsample_bytree": 0.458305913550919,
+          "min_child_samples": 33,
+          "reg_alpha": 5.306256997546989e-06,
+          "reg_lambda": 0.0016564381650505634,
+          "num_leaves": 199,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            2593.0
+          ],
+          [
+            "MaxPartialCharge",
+            2061.0
+          ],
+          [
+            "BalabanJ",
+            1963.0
+          ],
+          [
+            "FractionCSP3",
+            1853.0
+          ],
+          [
+            "HallKierAlpha",
+            1719.0
+          ],
+          [
+            "TPSA",
+            1680.0
+          ],
+          [
+            "BertzCT",
+            1662.0
+          ],
+          [
+            "MinPartialCharge",
+            1436.0
+          ],
+          [
+            "Kappa2",
+            1342.0
+          ],
+          [
+            "MolWt",
+            1254.0
+          ],
+          [
+            "Chi1n",
+            1238.0
+          ],
+          [
+            "MR",
+            1164.0
+          ],
+          [
+            "Kappa1",
+            1116.0
+          ],
+          [
+            "LabuteASA",
+            1068.0
+          ],
+          [
+            "Chi0n",
+            1001.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "cyp2c19_binary": {
+    "task_type": "classification",
+    "n_molecules": 12614,
+    "class_balance": {
+      "0": 6800,
+      "1": 5814
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.9039126398753515,
+          "accuracy": 0.8213889329316633,
+          "balanced_accuracy": 0.8272428620571035,
+          "precision": 0.7569634867946312,
+          "recall": 0.9021327829377365,
+          "f1": 0.8231970493604331,
+          "mcc": 0.6556795412872521
+        },
+        "best_params": {
+          "n_estimators": 890,
+          "max_depth": 8,
+          "learning_rate": 0.03376660050749486,
+          "subsample": 0.7634555533415416,
+          "colsample_bytree": 0.5156899920809909,
+          "min_child_weight": 7,
+          "gamma": 0.2193123731453941,
+          "reg_alpha": 0.0019074592836121832,
+          "reg_lambda": 9.663429794093588e-08,
+          "scale_pos_weight": 2.7594677623687063,
+          "random_state": 42,
+          "eval_metric": "logloss"
+        },
+        "top_features": [
+          [
+            "MACCS_125",
+            0.020403722301125526
+          ],
+          [
+            "Morgan_1162",
+            0.01267760619521141
+          ],
+          [
+            "Morgan_1730",
+            0.009501216001808643
+          ],
+          [
+            "Morgan_1032",
+            0.008949668146669865
+          ],
+          [
+            "MACCS_139",
+            0.008504820987582207
+          ],
+          [
+            "Morgan_1750",
+            0.006916915997862816
+          ],
+          [
+            "Morgan_490",
+            0.0055495393462479115
+          ],
+          [
+            "Morgan_1690",
+            0.005117769353091717
+          ],
+          [
+            "Morgan_323",
+            0.004955250304192305
+          ],
+          [
+            "AromaticRings",
+            0.004168006591498852
+          ],
+          [
+            "Morgan_469",
+            0.003685994539409876
+          ],
+          [
+            "Morgan_1027",
+            0.0035016953479498625
+          ],
+          [
+            "Morgan_1745",
+            0.003457277547568083
+          ],
+          [
+            "Morgan_1798",
+            0.0032803656067699194
+          ],
+          [
+            "NumSaturatedRings",
+            0.003159942105412483
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.9030224205265182,
+          "accuracy": 0.8337561439670208,
+          "balanced_accuracy": 0.8342242862057103,
+          "precision": 0.8070378324797621,
+          "recall": 0.8402132782937737,
+          "f1": 0.8232914805763883,
+          "mcc": 0.6669443754296622
+        },
+        "best_params": {
+          "n_estimators": 527,
+          "max_depth": 12,
+          "learning_rate": 0.030615118418171994,
+          "subsample": 0.9965952341830935,
+          "colsample_bytree": 0.30711147956944673,
+          "min_child_samples": 45,
+          "reg_alpha": 6.283473365757185e-08,
+          "reg_lambda": 6.764608948671306e-06,
+          "num_leaves": 108,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            1229.0
+          ],
+          [
+            "TPSA",
+            951.0
+          ],
+          [
+            "MinPartialCharge",
+            878.0
+          ],
+          [
+            "MaxPartialCharge",
+            865.0
+          ],
+          [
+            "BalabanJ",
+            844.0
+          ],
+          [
+            "FractionCSP3",
+            809.0
+          ],
+          [
+            "Kappa2",
+            800.0
+          ],
+          [
+            "HallKierAlpha",
+            754.0
+          ],
+          [
+            "BertzCT",
+            704.0
+          ],
+          [
+            "MR",
+            635.0
+          ],
+          [
+            "MolWt",
+            588.0
+          ],
+          [
+            "Kappa1",
+            563.0
+          ],
+          [
+            "Chi1n",
+            544.0
+          ],
+          [
+            "Chi0n",
+            534.0
+          ],
+          [
+            "LabuteASA",
+            455.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "cyp2d6_binary": {
+    "task_type": "classification",
+    "n_molecules": 13075,
+    "class_balance": {
+      "0": 10564,
+      "1": 2511
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.8912108193090877,
+          "accuracy": 0.8734225621414914,
+          "balanced_accuracy": 0.7929472117457892,
+          "precision": 0.6732793522267206,
+          "recall": 0.6622859418558343,
+          "f1": 0.6677374021280867,
+          "mcc": 0.5895940661522108
+        },
+        "best_params": {
+          "n_estimators": 935,
+          "max_depth": 7,
+          "learning_rate": 0.025890224915089976,
+          "subsample": 0.6622378890694832,
+          "colsample_bytree": 0.9696834540855852,
+          "min_child_weight": 4,
+          "gamma": 0.31131233344977877,
+          "reg_alpha": 0.28163770593969667,
+          "reg_lambda": 0.7650676806245452,
+          "scale_pos_weight": 3.0896962275368702,
+          "random_state": 42,
+          "eval_metric": "logloss"
+        },
+        "top_features": [
+          [
+            "Morgan_650",
+            0.013025414198637009
+          ],
+          [
+            "Morgan_1791",
+            0.006153436377644539
+          ],
+          [
+            "MACCS_100",
+            0.004074100870639086
+          ],
+          [
+            "MACCS_154",
+            0.0034962210338562727
+          ],
+          [
+            "Morgan_1349",
+            0.003355219028890133
+          ],
+          [
+            "MACCS_162",
+            0.0033527023624628782
+          ],
+          [
+            "MACCS_82",
+            0.0033109309151768684
+          ],
+          [
+            "Morgan_1187",
+            0.0032661340665072203
+          ],
+          [
+            "Morgan_1955",
+            0.0031176924239844084
+          ],
+          [
+            "Morgan_1581",
+            0.003116615815088153
+          ],
+          [
+            "MACCS_158",
+            0.0029245952609926462
+          ],
+          [
+            "Morgan_956",
+            0.002697148360311985
+          ],
+          [
+            "Morgan_1863",
+            0.002676647622138262
+          ],
+          [
+            "MACCS_41",
+            0.00257236254401505
+          ],
+          [
+            "Morgan_1599",
+            0.0024296222254633904
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.8893401407905933,
+          "accuracy": 0.8812237093690248,
+          "balanced_accuracy": 0.7438883075769153,
+          "precision": 0.7889022919179735,
+          "recall": 0.5209080047789725,
+          "f1": 0.6274886063804269,
+          "mcc": 0.5774179288897858
+        },
+        "best_params": {
+          "n_estimators": 837,
+          "max_depth": 11,
+          "learning_rate": 0.022588117214204825,
+          "subsample": 0.8847871818749542,
+          "colsample_bytree": 0.38029420628248667,
+          "min_child_samples": 25,
+          "reg_alpha": 5.0072793283802046e-08,
+          "reg_lambda": 4.745526027629396e-08,
+          "num_leaves": 67,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            1553.0
+          ],
+          [
+            "TPSA",
+            1269.0
+          ],
+          [
+            "MaxPartialCharge",
+            1195.0
+          ],
+          [
+            "BalabanJ",
+            1181.0
+          ],
+          [
+            "MinPartialCharge",
+            1150.0
+          ],
+          [
+            "FractionCSP3",
+            1109.0
+          ],
+          [
+            "Kappa2",
+            1050.0
+          ],
+          [
+            "HallKierAlpha",
+            1046.0
+          ],
+          [
+            "MolWt",
+            924.0
+          ],
+          [
+            "MR",
+            881.0
+          ],
+          [
+            "BertzCT",
+            876.0
+          ],
+          [
+            "Chi1n",
+            805.0
+          ],
+          [
+            "Kappa1",
+            664.0
+          ],
+          [
+            "Chi0n",
+            642.0
+          ],
+          [
+            "LabuteASA",
+            582.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "microsomal_clint": {
+    "task_type": "regression",
+    "n_molecules": 20098,
+    "value_stats": {
+      "mean": 1.387272726940031,
+      "std": 0.9235825115566176,
+      "min": -5.0,
+      "max": 6.282168778304642
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.6157412176703694,
+          "rmse": 0.5725159651073636,
+          "mae": 0.36169944088776607
+        },
+        "best_params": {
+          "n_estimators": 909,
+          "max_depth": 9,
+          "learning_rate": 0.06379049521812576,
+          "subsample": 0.9100787721036688,
+          "colsample_bytree": 0.7201907704124408,
+          "min_child_weight": 4,
+          "gamma": 0.3073710417496043,
+          "reg_alpha": 5.278603620616101e-08,
+          "reg_lambda": 3.416230015120635e-07,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "Morgan_995",
+            0.006976769771426916
+          ],
+          [
+            "Morgan_498",
+            0.005658471956849098
+          ],
+          [
+            "Morgan_1323",
+            0.005300690419971943
+          ],
+          [
+            "Morgan_1328",
+            0.005120190791785717
+          ],
+          [
+            "Morgan_137",
+            0.004907010123133659
+          ],
+          [
+            "Morgan_213",
+            0.004754811059683561
+          ],
+          [
+            "Morgan_1180",
+            0.004702284466475248
+          ],
+          [
+            "Morgan_426",
+            0.00453738821670413
+          ],
+          [
+            "Morgan_1768",
+            0.004303423222154379
+          ],
+          [
+            "Morgan_380",
+            0.00414268160238862
+          ],
+          [
+            "Morgan_404",
+            0.003973330836743116
+          ],
+          [
+            "MACCS_139",
+            0.003960250411182642
+          ],
+          [
+            "Morgan_2035",
+            0.0037750094197690487
+          ],
+          [
+            "Morgan_311",
+            0.0035940504167228937
+          ],
+          [
+            "Morgan_2032",
+            0.0035849683918058872
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.6181689375865874,
+          "rmse": 0.5707045416953153,
+          "mae": 0.35904845501914096
+        },
+        "best_params": {
+          "n_estimators": 499,
+          "max_depth": 12,
+          "learning_rate": 0.07015903654201162,
+          "subsample": 0.7099183163136763,
+          "colsample_bytree": 0.9487012823480105,
+          "min_child_samples": 10,
+          "reg_alpha": 3.669277355797733e-05,
+          "reg_lambda": 0.0061073254546984024,
+          "num_leaves": 64,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            1203.0
+          ],
+          [
+            "FractionCSP3",
+            862.0
+          ],
+          [
+            "BalabanJ",
+            856.0
+          ],
+          [
+            "TPSA",
+            823.0
+          ],
+          [
+            "MinPartialCharge",
+            787.0
+          ],
+          [
+            "HallKierAlpha",
+            710.0
+          ],
+          [
+            "MaxPartialCharge",
+            709.0
+          ],
+          [
+            "BertzCT",
+            696.0
+          ],
+          [
+            "Kappa2",
+            602.0
+          ],
+          [
+            "MR",
+            581.0
+          ],
+          [
+            "Chi1n",
+            520.0
+          ],
+          [
+            "MolWt",
+            473.0
+          ],
+          [
+            "Kappa1",
+            416.0
+          ],
+          [
+            "Chi0n",
+            348.0
+          ],
+          [
+            "RotBonds",
+            282.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "LightGBM"
+  },
+  "hlm_binary": {
+    "task_type": "classification",
+    "n_molecules": 5974,
+    "class_balance": {
+      "0": 3846,
+      "1": 2128
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "roc_auc": 0.8754795163611054,
+          "accuracy": 0.7907599598259123,
+          "balanced_accuracy": 0.7938313021242654,
+          "precision": 0.6724273369992144,
+          "recall": 0.8045112781954887,
+          "f1": 0.7325631151048353,
+          "mcc": 0.5690742056667966
+        },
+        "best_params": {
+          "n_estimators": 953,
+          "max_depth": 10,
+          "learning_rate": 0.027017933261618502,
+          "subsample": 0.7793121152335446,
+          "colsample_bytree": 0.3064202628087072,
+          "min_child_weight": 6,
+          "gamma": 1.8548155654684022,
+          "reg_alpha": 0.017010642797640835,
+          "reg_lambda": 0.13972595985581512,
+          "scale_pos_weight": 3.7945759107248658,
+          "random_state": 42,
+          "eval_metric": "logloss"
+        },
+        "top_features": [
+          [
+            "Morgan_188",
+            0.009154357947409153
+          ],
+          [
+            "Morgan_669",
+            0.006674980744719505
+          ],
+          [
+            "Morgan_344",
+            0.005340478383004665
+          ],
+          [
+            "Morgan_702",
+            0.004373686388134956
+          ],
+          [
+            "Morgan_1304",
+            0.004148109350353479
+          ],
+          [
+            "Morgan_2010",
+            0.0040051816031336784
+          ],
+          [
+            "Morgan_1711",
+            0.003641541814431548
+          ],
+          [
+            "Morgan_1189",
+            0.0035674411337822676
+          ],
+          [
+            "Morgan_364",
+            0.003368076868355274
+          ],
+          [
+            "Morgan_175",
+            0.0029605431482195854
+          ],
+          [
+            "Morgan_209",
+            0.002841496840119362
+          ],
+          [
+            "Morgan_707",
+            0.0027773233596235514
+          ],
+          [
+            "Morgan_1872",
+            0.0027411796618252993
+          ],
+          [
+            "Morgan_307",
+            0.0027360543608665466
+          ],
+          [
+            "Morgan_665",
+            0.002629461931064725
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "roc_auc": 0.8725815245015816,
+          "accuracy": 0.812855708068296,
+          "balanced_accuracy": 0.7778255115167012,
+          "precision": 0.7833894500561167,
+          "recall": 0.6560150375939849,
+          "f1": 0.7140664961636829,
+          "mcc": 0.5816049353896104
+        },
+        "best_params": {
+          "n_estimators": 482,
+          "max_depth": 12,
+          "learning_rate": 0.02414394358887212,
+          "subsample": 0.9438295176088486,
+          "colsample_bytree": 0.7174136014517002,
+          "min_child_samples": 18,
+          "reg_alpha": 5.156883718256981e-06,
+          "reg_lambda": 0.0005529432790537738,
+          "num_leaves": 112,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            1347.0
+          ],
+          [
+            "FractionCSP3",
+            924.0
+          ],
+          [
+            "BalabanJ",
+            911.0
+          ],
+          [
+            "HallKierAlpha",
+            898.0
+          ],
+          [
+            "TPSA",
+            857.0
+          ],
+          [
+            "BertzCT",
+            759.0
+          ],
+          [
+            "Kappa2",
+            758.0
+          ],
+          [
+            "MinPartialCharge",
+            745.0
+          ],
+          [
+            "MaxPartialCharge",
+            737.0
+          ],
+          [
+            "MolWt",
+            563.0
+          ],
+          [
+            "MR",
+            560.0
+          ],
+          [
+            "Chi1n",
+            523.0
+          ],
+          [
+            "Kappa1",
+            430.0
+          ],
+          [
+            "Chi0n",
+            387.0
+          ],
+          [
+            "LabuteASA",
+            382.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "hepatocyte_clint": {
+    "task_type": "regression",
+    "n_molecules": 2862,
+    "value_stats": {
+      "mean": 1.1419203612467224,
+      "std": 0.6952212653814241,
+      "min": -2.958607314841775,
+      "max": 4.409369526854697
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.5277545402018928,
+          "rmse": 0.4777568729219221,
+          "mae": 0.344636690374549
+        },
+        "best_params": {
+          "n_estimators": 770,
+          "max_depth": 9,
+          "learning_rate": 0.03018200975150262,
+          "subsample": 0.6293045457549352,
+          "colsample_bytree": 0.6498207468634426,
+          "min_child_weight": 6,
+          "gamma": 0.047920523251554166,
+          "reg_alpha": 0.005637103929621622,
+          "reg_lambda": 0.00412776464255427,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "Morgan_1381",
+            0.018608713522553444
+          ],
+          [
+            "Morgan_68",
+            0.009224215522408485
+          ],
+          [
+            "Morgan_670",
+            0.007975591346621513
+          ],
+          [
+            "Morgan_2014",
+            0.0072112600319087505
+          ],
+          [
+            "Morgan_82",
+            0.006735113449394703
+          ],
+          [
+            "Morgan_188",
+            0.006584834307432175
+          ],
+          [
+            "Morgan_2035",
+            0.006564531475305557
+          ],
+          [
+            "Morgan_1618",
+            0.0062768361531198025
+          ],
+          [
+            "Morgan_1246",
+            0.006225863005965948
+          ],
+          [
+            "Morgan_633",
+            0.005747311282902956
+          ],
+          [
+            "Morgan_919",
+            0.005601574666798115
+          ],
+          [
+            "Morgan_1469",
+            0.0055679925717413425
+          ],
+          [
+            "Morgan_442",
+            0.005567433312535286
+          ],
+          [
+            "Morgan_930",
+            0.005358109716325998
+          ],
+          [
+            "Morgan_2002",
+            0.005175689700990915
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.5184558444444209,
+          "rmse": 0.4824375529476222,
+          "mae": 0.34129886382062535
+        },
+        "best_params": {
+          "n_estimators": 415,
+          "max_depth": 11,
+          "learning_rate": 0.05994055614474079,
+          "subsample": 0.9015049964354797,
+          "colsample_bytree": 0.617640907669402,
+          "min_child_samples": 10,
+          "reg_alpha": 0.17572967937868408,
+          "reg_lambda": 3.497081571951046,
+          "num_leaves": 108,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            1056.0
+          ],
+          [
+            "BalabanJ",
+            754.0
+          ],
+          [
+            "MinPartialCharge",
+            722.0
+          ],
+          [
+            "TPSA",
+            697.0
+          ],
+          [
+            "HallKierAlpha",
+            686.0
+          ],
+          [
+            "MaxPartialCharge",
+            658.0
+          ],
+          [
+            "BertzCT",
+            656.0
+          ],
+          [
+            "FractionCSP3",
+            633.0
+          ],
+          [
+            "Kappa2",
+            602.0
+          ],
+          [
+            "MolWt",
+            533.0
+          ],
+          [
+            "Kappa1",
+            515.0
+          ],
+          [
+            "MR",
+            496.0
+          ],
+          [
+            "Chi1n",
+            481.0
+          ],
+          [
+            "Chi0n",
+            377.0
+          ],
+          [
+            "LabuteASA",
+            304.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "cyp2c9_pic50": {
+    "task_type": "regression",
+    "n_molecules": 5706,
+    "value_stats": {
+      "mean": 5.002085117867173,
+      "std": 0.6525433729606415,
+      "min": 4.0,
+      "max": 9.0
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.4644307383184445,
+          "rmse": 0.4775481919286373,
+          "mae": 0.33287865740823763
+        },
+        "best_params": {
+          "n_estimators": 932,
+          "max_depth": 7,
+          "learning_rate": 0.06368643560642309,
+          "subsample": 0.6029817079557522,
+          "colsample_bytree": 0.48174827095360745,
+          "min_child_weight": 3,
+          "gamma": 0.3286760183229221,
+          "reg_alpha": 5.573079418065652e-08,
+          "reg_lambda": 1.0900701567793943e-08,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "Morgan_53",
+            0.0073237172327935696
+          ],
+          [
+            "Morgan_1098",
+            0.006548750679939985
+          ],
+          [
+            "Morgan_1763",
+            0.005943148396909237
+          ],
+          [
+            "Morgan_539",
+            0.00578625313937664
+          ],
+          [
+            "Morgan_654",
+            0.005206631030887365
+          ],
+          [
+            "Morgan_85",
+            0.004997716285288334
+          ],
+          [
+            "Morgan_1085",
+            0.004337466787546873
+          ],
+          [
+            "Morgan_487",
+            0.004169144667685032
+          ],
+          [
+            "MACCS_64",
+            0.003928470890969038
+          ],
+          [
+            "Morgan_1007",
+            0.003922561649233103
+          ],
+          [
+            "Morgan_810",
+            0.003765721106901765
+          ],
+          [
+            "Morgan_1280",
+            0.00375372520647943
+          ],
+          [
+            "Morgan_1042",
+            0.003701938781887293
+          ],
+          [
+            "Morgan_1254",
+            0.0036304607056081295
+          ],
+          [
+            "Morgan_35",
+            0.003573399968445301
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.48813425074719796,
+          "rmse": 0.46686080939269475,
+          "mae": 0.3149568169775753
+        },
+        "best_params": {
+          "n_estimators": 872,
+          "max_depth": 11,
+          "learning_rate": 0.02830493463885642,
+          "subsample": 0.9648916321083296,
+          "colsample_bytree": 0.5240770245694746,
+          "min_child_samples": 5,
+          "reg_alpha": 0.0006304928967208115,
+          "reg_lambda": 0.025395621529013174,
+          "num_leaves": 80,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            2202.0
+          ],
+          [
+            "BalabanJ",
+            1640.0
+          ],
+          [
+            "FractionCSP3",
+            1591.0
+          ],
+          [
+            "TPSA",
+            1536.0
+          ],
+          [
+            "MinPartialCharge",
+            1471.0
+          ],
+          [
+            "HallKierAlpha",
+            1396.0
+          ],
+          [
+            "Kappa2",
+            1355.0
+          ],
+          [
+            "MolWt",
+            1327.0
+          ],
+          [
+            "MaxPartialCharge",
+            1299.0
+          ],
+          [
+            "BertzCT",
+            1294.0
+          ],
+          [
+            "MR",
+            1248.0
+          ],
+          [
+            "Chi1n",
+            1035.0
+          ],
+          [
+            "Chi0n",
+            788.0
+          ],
+          [
+            "Kappa1",
+            770.0
+          ],
+          [
+            "LabuteASA",
+            622.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "LightGBM"
+  },
+  "cyp2c19_pic50": {
+    "task_type": "regression",
+    "n_molecules": 3580,
+    "value_stats": {
+      "mean": 4.958323504437813,
+      "std": 0.6272343081320971,
+      "min": 4.0,
+      "max": 8.337242168318426
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.40347280525937035,
+          "rmse": 0.48444550296326766,
+          "mae": 0.3210795865658735
+        },
+        "best_params": {
+          "n_estimators": 664,
+          "max_depth": 9,
+          "learning_rate": 0.03486902403434987,
+          "subsample": 0.6001004174614151,
+          "colsample_bytree": 0.4154111510083726,
+          "min_child_weight": 1,
+          "gamma": 0.045840688297686144,
+          "reg_alpha": 1.3883055151611648e-08,
+          "reg_lambda": 9.90556446083112e-07,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "Morgan_1763",
+            0.007877355441451073
+          ],
+          [
+            "Morgan_1002",
+            0.0066780634224414825
+          ],
+          [
+            "Morgan_1957",
+            0.006247629411518574
+          ],
+          [
+            "Morgan_1592",
+            0.005882340483367443
+          ],
+          [
+            "Morgan_1315",
+            0.005874269176274538
+          ],
+          [
+            "Morgan_1509",
+            0.005621248856186867
+          ],
+          [
+            "Morgan_1414",
+            0.004434565547853708
+          ],
+          [
+            "Morgan_1884",
+            0.0043069738894701
+          ],
+          [
+            "Morgan_539",
+            0.0042805783450603485
+          ],
+          [
+            "Morgan_1872",
+            0.0042665558867156506
+          ],
+          [
+            "Morgan_1882",
+            0.004181192722171545
+          ],
+          [
+            "Morgan_492",
+            0.004040176048874855
+          ],
+          [
+            "Morgan_466",
+            0.003978597465902567
+          ],
+          [
+            "Morgan_960",
+            0.003935682121664286
+          ],
+          [
+            "Morgan_873",
+            0.0037969450931996107
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.400051571996374,
+          "rmse": 0.4858327250974031,
+          "mae": 0.32558380710438173
+        },
+        "best_params": {
+          "n_estimators": 878,
+          "max_depth": 10,
+          "learning_rate": 0.030967684196781066,
+          "subsample": 0.9449350415916551,
+          "colsample_bytree": 0.6229612053597295,
+          "min_child_samples": 15,
+          "reg_alpha": 0.00016082849615955158,
+          "reg_lambda": 7.344248687900919e-08,
+          "num_leaves": 134,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            840.0
+          ],
+          [
+            "MinPartialCharge",
+            650.0
+          ],
+          [
+            "FractionCSP3",
+            625.0
+          ],
+          [
+            "BalabanJ",
+            621.0
+          ],
+          [
+            "TPSA",
+            585.0
+          ],
+          [
+            "MaxPartialCharge",
+            550.0
+          ],
+          [
+            "HallKierAlpha",
+            547.0
+          ],
+          [
+            "BertzCT",
+            532.0
+          ],
+          [
+            "Kappa2",
+            474.0
+          ],
+          [
+            "Kappa1",
+            430.0
+          ],
+          [
+            "MR",
+            394.0
+          ],
+          [
+            "MolWt",
+            358.0
+          ],
+          [
+            "Chi0n",
+            319.0
+          ],
+          [
+            "Chi1n",
+            312.0
+          ],
+          [
+            "LabuteASA",
+            273.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "XGBoost"
+  },
+  "cyp2d6_pic50": {
+    "task_type": "regression",
+    "n_molecules": 6511,
+    "value_stats": {
+      "mean": 5.034169285053838,
+      "std": 0.7442129224902541,
+      "min": 4.0,
+      "max": 8.698970004336019
+    },
+    "models": [
+      {
+        "model_name": "XGBoost",
+        "metrics": {
+          "r2": 0.5781925218584982,
+          "rmse": 0.48334178801753663,
+          "mae": 0.3224055782524797
+        },
+        "best_params": {
+          "n_estimators": 438,
+          "max_depth": 9,
+          "learning_rate": 0.06965447226379798,
+          "subsample": 0.8031351538598439,
+          "colsample_bytree": 0.8731834002906558,
+          "min_child_weight": 1,
+          "gamma": 0.005377261088154284,
+          "reg_alpha": 0.5452681812513502,
+          "reg_lambda": 4.663194367802532e-05,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "Morgan_810",
+            0.0209567341953516
+          ],
+          [
+            "Morgan_1989",
+            0.011404117569327354
+          ],
+          [
+            "Morgan_631",
+            0.010404468514025211
+          ],
+          [
+            "Morgan_765",
+            0.009603974409401417
+          ],
+          [
+            "Morgan_658",
+            0.008399917744100094
+          ],
+          [
+            "Morgan_1877",
+            0.008327491581439972
+          ],
+          [
+            "Morgan_1199",
+            0.006508374586701393
+          ],
+          [
+            "Morgan_1353",
+            0.006480385083705187
+          ],
+          [
+            "Morgan_1850",
+            0.005898457020521164
+          ],
+          [
+            "Morgan_1178",
+            0.0058980886824429035
+          ],
+          [
+            "Morgan_1895",
+            0.0058853644877672195
+          ],
+          [
+            "Morgan_1254",
+            0.005876559764146805
+          ],
+          [
+            "Morgan_1046",
+            0.005760179366916418
+          ],
+          [
+            "Morgan_1968",
+            0.005724709946662188
+          ],
+          [
+            "Morgan_584",
+            0.0056912400759756565
+          ]
+        ]
+      },
+      {
+        "model_name": "LightGBM",
+        "metrics": {
+          "r2": 0.5832313758727761,
+          "rmse": 0.480446147103406,
+          "mae": 0.319510628512148
+        },
+        "best_params": {
+          "n_estimators": 643,
+          "max_depth": 11,
+          "learning_rate": 0.05483021034482032,
+          "subsample": 0.7118776083537078,
+          "colsample_bytree": 0.6258105101082184,
+          "min_child_samples": 6,
+          "reg_alpha": 0.011412758583165974,
+          "reg_lambda": 3.118610092874312e-05,
+          "num_leaves": 200,
+          "random_state": 42
+        },
+        "top_features": [
+          [
+            "LogP",
+            2251.0
+          ],
+          [
+            "BalabanJ",
+            1816.0
+          ],
+          [
+            "MinPartialCharge",
+            1544.0
+          ],
+          [
+            "FractionCSP3",
+            1497.0
+          ],
+          [
+            "BertzCT",
+            1384.0
+          ],
+          [
+            "TPSA",
+            1383.0
+          ],
+          [
+            "MaxPartialCharge",
+            1368.0
+          ],
+          [
+            "Kappa2",
+            1333.0
+          ],
+          [
+            "MolWt",
+            1299.0
+          ],
+          [
+            "MR",
+            1249.0
+          ],
+          [
+            "HallKierAlpha",
+            1248.0
+          ],
+          [
+            "Chi1n",
+            936.0
+          ],
+          [
+            "Kappa1",
+            915.0
+          ],
+          [
+            "Chi0n",
+            844.0
+          ],
+          [
+            "LabuteASA",
+            628.0
+          ]
+        ]
+      }
+    ],
+    "best_model": "LightGBM"
+  }
+}

@@ -1,0 +1,26 @@
+# Data (too large for git - 3GB+)
+/data/
+
+# ML models (112MB of pickles)
+/models/
+
+# Ketcher standalone build (68MB, downloaded from GitHub releases)
+/webapp/static/ketcher/
+
+# Webapp cache
+/webapp/.cache/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+venv/
+env/
+
+# OS
+.DS_Store
